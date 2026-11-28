@@ -8,6 +8,14 @@ export type PostMeta = { slug: string; title: string; summary: string; date: str
 
 export const POSTS: PostMeta[] = [
   {
+    slug: 'how-a-carpenter-built-his-own-software',
+    title: 'How a carpenter built his own software',
+    summary: 'Seven months from a cut-list sum to CabinetOS: the maths first, one unit at a time, the free tools, and letting the computer check every size.',
+    date: '2026-11-28',
+    step: 'all',
+    minutes: 3,
+  },
+  {
     slug: 'every-tool-started-as-a-problem',
     title: 'Every tool here started as a problem on a job',
     summary: 'Why Rafal Solutions makes tools at all, why three of the five are free, and what this blog is for.',
