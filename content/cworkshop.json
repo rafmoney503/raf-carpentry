@@ -1,6 +1,6 @@
 {
   "_about": "Cworkshop (cworkshop.co.uk): the decors Raf can buy cut and edged, and what their services cost. Read by src/lib/cworkshop-boards.ts for the Job Kit's Cworkshop screen and Quotes. Prices before VAT and before Raf's account discount ('discount', taken off the boards, cutting, edging and drilling in one line on a quote), 18 mm boards (18.5 mm for Feelwood and some woodgrains, 19 mm for Egger's TM boards), 2800 x 2070 sheets. A board's price is the one Cworkshop's own pages showed on its 'checked' day. A service's 'source' says where its price comes from: 'website' (their own pages), 'basket' (a basket or invoice Raf sent), 'raf' (a figure Raf gave) or 'guess' (not seen yet, 'published' false). Raf can type his own on the Cworkshop screen. Updated by the weekly check (scripts/CWORKSHOP.md).",
-  "checked": "2026-11-23",
+  "checked": "2026-11-30",
   "checkedBy": "Claude",
   "discount": {
     "percent": 10,
@@ -126,6 +126,10 @@
     {
       "at": "2026-11-23",
       "text": "No price changes: 68 boards read on their pages and listings (55 of this week's 80, plus 13 more from the listings), all the same as before. 0726 BS French Walnut is on offer to 30 Nov (£81.55, usually £90.61), and U250 Caramel Beige still to 30 Nov. 10 Kronospan decors added: Walnut, Dark Select Walnut, Fireside Select Walnut, Caramel Franklin Walnut, White Craft Oak, Blonde Surfside Ash, Vintage Harbor Oak, Hazel and Vintage Silverjack Oak, Clay Grey, 198 in all. Not read: W1000 ST9, W1100 ST9 and H3368 ST9 (their pages show the 8 mm price first), K682 PD, K695 PV and K697 PV (their cutting figure didn't match the 18 mm rule), and 19 more not reached or refused. U899 TM Soft Black and K366 PW Fossil Evoke Oak show out of stock. Not added: decors marked invisible or discontinued, Egger U775, U750 ST9 and U968 (8 mm price first), and Kronospan 0164 PE, K519 SU and 8685 BS (their 18 mm figure didn't match the cutting rule)."
+    },
+    {
+      "at": "2026-11-30",
+      "text": "F037 ST76 Taormina Travertine £104.38 to £109.26, H1362 ST12 Light Baronia Oak £99.27 to £103.35. Everything else the same: 55 boards read on their pages and listings (46 of this week's 80, plus 9 more from the listings). U250 Caramel Beige, H3325 Tobacco Gladstone Oak and 0726 BS French Walnut offers run to today, 30 Nov. 1 decor added: H1247 ST17 Graphite Sheffield Acacia £96.39, 199 in all. Not read: boards whose page shows the 8 mm price first (W1000 ST9, W1100 ST9, H3368 ST9, several Casella, Orleans, Davos, Fineline, Linen and Halifax oaks), K682 PD, K695 PV and K697 PV (their cutting figure didn't match the 18 mm rule), and the rest once the site started refusing fetches. K366 PW Fossil Evoke Oak still shows out of stock. Not added: H1146 ST10, H3332 ST10 and U775 ST9 (8 mm price first), and H3335, F812, F765, H3349 and Kronospan 8431 SN (not reached)."
     }
   ],
   "boards": [
@@ -163,7 +167,7 @@
       "thick": 19,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/h3041-tm12-natural-eucalyptus-chipboard-2800-x-2070mm/19mm/",
       "hex": "#b48a5e",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "U201 TM",
@@ -393,7 +397,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/u502-st9-misty-blue-chipboard-2800-x-2070mm/",
       "hex": "#a7b6c0",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "U504 ST9",
@@ -525,7 +529,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/u702-st9-cashmere-grey-chipboard-2800-x-2070mm/18mm/",
       "hex": "#cdc6bb",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "U705 ST9",
@@ -597,7 +601,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/u755-st9-havanna-grey-chipboard-2800-x-2070mm/",
       "hex": "#7f766c",
-      "checked": "2026-11-09"
+      "checked": "2026-11-30"
     },
     {
       "code": "U767 ST9",
@@ -669,7 +673,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/u999-st20-black-chipboard-2800-x-2070mm/18mm/",
       "hex": "#1f1f1f",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "W1000 ST9",
@@ -753,7 +757,7 @@
       "thick": 18.5,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/h1180-st37-natural-halifax-oak-chipboard-2800-x-2070mm/18.5mm/",
       "hex": "#ab8358",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "H1181 ST37",
@@ -801,7 +805,7 @@
       "thick": 18.5,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/h1369-st40-marone-casella-oak-chipboard-2800-x-2070mm/18.5mm/",
       "hex": "#5f4232",
-      "checked": "2026-11-09"
+      "checked": "2026-11-30"
     },
     {
       "code": "H1377 ST36",
@@ -837,7 +841,7 @@
       "thick": 18.5,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/h1384-st40-white-casella-oak-chipboard-2800-x-2070mm/18.5mm/",
       "hex": "#e2d6c4",
-      "checked": "2026-11-09"
+      "checked": "2026-11-30"
     },
     {
       "code": "H1385 ST40",
@@ -873,7 +877,7 @@
       "thick": 18.5,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/h3154-st36-dark-brown-charleston-oak-chipboard-2800-x-2070mm/18.5mm/",
       "hex": "#4e3a2c",
-      "checked": "2026-11-09"
+      "checked": "2026-11-30"
     },
     {
       "code": "H3176 ST37",
@@ -885,7 +889,7 @@
       "thick": 18.5,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/h3176-st37-pewter-halifax-oak-chipboard-2800-x-2070mm/18.5mm/",
       "hex": "#8b8478",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "H3309 ST28",
@@ -909,7 +913,7 @@
       "thick": 18.5,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/h3311-st28-bleached-cuneo-oak-chipboard-2800-x-2070mm/18.5mm/",
       "hex": "#dccdb5",
-      "checked": "2026-11-09"
+      "checked": "2026-11-30"
     },
     {
       "code": "H3317 ST28",
@@ -921,7 +925,7 @@
       "thick": 18.5,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/h3317-st28-brown-cuneo-oak-chipboard-2800-x-2070mm/18.5mm/",
       "hex": "#6e5038",
-      "checked": "2026-11-09"
+      "checked": "2026-11-30"
     },
     {
       "code": "H3325 ST28",
@@ -935,7 +939,7 @@
       "thick": 18.5,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/h3325-st28-tobacco-gladstone-oak-chipboard-2800-x-2070mm/18.5mm/",
       "hex": "#6a4a32",
-      "checked": "2026-11-09"
+      "checked": "2026-11-30"
     },
     {
       "code": "H3326 ST28",
@@ -959,7 +963,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/h1145-st10-natural-bardolino-oak-chipboard-2800-x-2070mm/18mm/",
       "hex": "#c69c6e",
-      "checked": "2026-11-09"
+      "checked": "2026-11-30"
     },
     {
       "code": "H1242 ST10",
@@ -971,7 +975,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/h1242-st10-natural-sheffield-acacia-chipboard-2800-x-2070mm/18mm/",
       "hex": "#b48a5e",
-      "checked": "2026-11-09"
+      "checked": "2026-11-30"
     },
     {
       "code": "H1277 ST9",
@@ -995,7 +999,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/h1303-st12-brown-belmont-oak-chipboard-2800-x-2070mm/18mm/",
       "hex": "#6e5038",
-      "checked": "2026-11-09"
+      "checked": "2026-11-30"
     },
     {
       "code": "H1307 ST19",
@@ -1031,7 +1035,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/h1318-st10-natural-wild-oak-chipboard-2800-x-2070mm/",
       "hex": "#b48a5e",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "H1330 ST10",
@@ -1055,7 +1059,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/h1357-st10-grey-beige-spree-oak-chipboard-2800-x-2070mm/",
       "hex": "#a99d8b",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "H1362 ST12",
@@ -1063,11 +1067,11 @@
       "brand": "Egger",
       "family": "light oak",
       "describe": "light oak, semimatt",
-      "exVat": 99.27,
+      "exVat": 103.35,
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/h1362-st12-light-baronia-oak-chipboard-2800-x-2070mm/",
       "hex": "#cfae82",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "H1715 ST12",
@@ -1079,7 +1083,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/h1715-st12-parona-walnut-chipboard-2800-x-2070mm/",
       "hex": "#7a5a40",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "H2033 ST10",
@@ -1091,7 +1095,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/h2033-st10-dark-hunton-oak-chipboard-2800-x-2070mm/18mm/",
       "hex": "#4f3a2c",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "H3003 ST19",
@@ -1103,7 +1107,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/h3003-st19-norwich-oak-chipboard-2800-x-2070mm/18mm/",
       "hex": "#b48a5e",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "H3043 ST12",
@@ -1115,7 +1119,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/h3043-st12-dark-brown-eucalyptus-chipboard-2800-x-2070mm/18mm/",
       "hex": "#4e3a2c",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "H309 ST12",
@@ -1127,7 +1131,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/h309-st12-brown-tonsberg-oak-chipboard-2800-x-2070mm/",
       "hex": "#6e5038",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "H3131 ST12",
@@ -1175,7 +1179,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/h3157-st12-vicenza-oak-chipboard-2800-x-2070mm/18mm/",
       "hex": "#b48a5e",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "H3158 ST19",
@@ -1199,7 +1203,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/h3170-st12-natural-kendal-oak-chipboard-2800-x-2070mm/18mm/",
       "hex": "#b8915e",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "H3171 ST12",
@@ -1271,7 +1275,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/h3700-st10-natural-pacific-walnut-chipboard-2800-x-2070mm/18mm/",
       "hex": "#7c593d",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "H3702 ST10",
@@ -1283,7 +1287,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/h3702-st10-tobacco-pacific-walnut-chipboard-2800-x-2070mm/18mm/",
       "hex": "#5a3f2f",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "H3710 ST12",
@@ -1319,7 +1323,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/h3787-st19-brown-bolivar-wood-chipboard-2800-x-2070mm/18mm/",
       "hex": "#6e5038",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "F037 ST76",
@@ -1327,11 +1331,11 @@
       "brand": "Egger",
       "family": "stone",
       "describe": "taormina travertine look, mineral rough matt, semimatt",
-      "exVat": 104.38,
+      "exVat": 109.26,
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/f037-st76-taormina-travertine-chipboard-2800-x-2070mm/18mm/",
       "hex": "#d8cbb3",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "F186 ST9",
@@ -1343,7 +1347,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/f186-st9-light-grey-chicago-concrete-chipboard-2800-x-2070mm/18mm/",
       "hex": "#b6b4b0",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "F187 ST9",
@@ -1355,7 +1359,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/f187-st9-dark-grey-chicago-concrete-chipboard-2800-x-2070mm/18mm/",
       "hex": "#5f5f5d",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "F206 ST9",
@@ -1367,7 +1371,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/f206-st9-black-pietra-grigia-chipboard-2800-x-2070mm/18mm/",
       "hex": "#2f2f30",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "F235 ST76",
@@ -1379,7 +1383,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/f235-st76-scivaro-slate-chipboard-2800-x-2070mm/18mm/",
       "hex": "#6b6e70",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "F237 ST76",
@@ -1391,7 +1395,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/f237-st76-cupria-slate-chipboard-2800-x-2070mm/",
       "hex": "#6a5d55",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "F243 ST76",
@@ -1403,7 +1407,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/f243-st76-light-grey-candela-marble-chipboard-2800-x-2070mm/18mm/",
       "hex": "#b6b4b0",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "F244 ST76",
@@ -1415,7 +1419,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/f244-st76-anthracite-candela-marble-chipboard-2800-x-2070mm/",
       "hex": "#45474a",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "F323 ST20",
@@ -1427,7 +1431,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/f323-st20-cobra-bronze-chipboard-2800-x-2070mm/",
       "hex": "#8a6d4c",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "F422 ST10",
@@ -1439,7 +1443,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/f422-st10-white-linen-chipboard-2800-x-2070mm/",
       "hex": "#ebe8e1",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "F424 ST10",
@@ -1499,7 +1503,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/f527-st20-golden-brushed-metal-chipboard-2800-x-2070mm/",
       "hex": "#b59a62",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "F528 ST20",
@@ -1571,7 +1575,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/f800-st9-crystal-marble-chipboard-2800-x-2070mm/18mm/",
       "hex": "#e9e8e4",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "H1186 ST37",
@@ -1619,7 +1623,7 @@
       "thick": 18.5,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/u604-st40-reed-green-woodgrain-chipboard-2800-x-2070mm/18.5mm/",
       "hex": "#8c9478",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "0134 BS",
@@ -1631,7 +1635,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/kronospan/0134-bs-sunshine-chipboard-2800-x-2070mm/",
       "hex": "#e8b63a",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "0166 BS",
@@ -1727,7 +1731,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/kronospan/7113-bs-chilli-red-chipboard-2800-x-2070mm/",
       "hex": "#a63a32",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "7181 BS",
@@ -1811,7 +1815,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/kronospan/k516-su-toffee-chipboard-2800-x-2070mm/",
       "hex": "#a07a55",
-      "checked": "2026-11-05"
+      "checked": "2026-11-30"
     },
     {
       "code": "K520 SU",
@@ -1883,7 +1887,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/kronospan/0481-bs-opera-walnut-chipboard-2800-x-2070mm/",
       "hex": "#7d5b41",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "K004 PW",
@@ -1895,7 +1899,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/kronospan/k004-pw-tobacco-craft-oak-chipboard-2800-x-2070mm/",
       "hex": "#6b4d36",
-      "checked": "2026-11-09"
+      "checked": "2026-11-30"
     },
     {
       "code": "K005 PW",
@@ -2003,7 +2007,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/kronospan/k533-ad-mink-arvadonna-chestnut-chipboard-2800-x-2070mm/",
       "hex": "#6b5a4c",
-      "checked": "2026-11-05"
+      "checked": "2026-11-30"
     },
     {
       "code": "K534 AD",
@@ -2063,7 +2067,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/kronospan/4298-su-light-atelier-chipboard-2800-x-2070mm/",
       "hex": "#c9c6bf",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "4299 SU",
@@ -2111,7 +2115,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/kronospan/k021-sn-barley-blackwood-chipboard-2800-x-2070mm/",
       "hex": "#b48a5e",
-      "checked": "2026-11-05"
+      "checked": "2026-11-30"
     },
     {
       "code": "K022 SN",
@@ -2147,7 +2151,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/kronospan/k084-sn-dark-artwood-chipboard-2800-x-2070mm/",
       "hex": "#4f3a2c",
-      "checked": "2026-11-05"
+      "checked": "2026-11-30"
     },
     {
       "code": "K086 PW",
@@ -2219,7 +2223,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/kronospan/k357-pw-greige-castello-oak-chipboard-2800-x-2070mm/",
       "hex": "#b3a796",
-      "checked": "2026-11-23"
+      "checked": "2026-11-30"
     },
     {
       "code": "K358 PW",
@@ -2305,7 +2309,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/kronospan/k351-rt-rusty-flow-chipboard-2800-x-2070mm/18mm/",
       "hex": "#8a5a3c",
-      "checked": "2026-11-16"
+      "checked": "2026-11-30"
     },
     {
       "code": "U335 ST9",
@@ -2329,7 +2333,7 @@
       "thick": 18,
       "url": "https://cworkshop.co.uk/sheet-materials/kronospan/k366-pw-fossil-evoke-oak-chipboard-2800-x-2070mm/18mm/",
       "hex": "#8f8576",
-      "checked": "2026-11-09"
+      "checked": "2026-11-30"
     },
     {
       "code": "U638 ST40",
@@ -2353,7 +2357,7 @@
       "thick": 18.5,
       "url": "https://cworkshop.co.uk/sheet-materials/egger/u780-st40-monument-grey-woodgrain-chipboard-2800-x-2070mm/18.5mm/",
       "hex": "#6b6c6d",
-      "checked": "2026-11-09"
+      "checked": "2026-11-30"
     },
     {
       "code": "H3331 ST10",
@@ -2510,6 +2514,18 @@
       "url": "https://cworkshop.co.uk/sheet-materials/kronospan/k096-su-clay-grey-chipboard-2800-x-2070mm/18mm/",
       "hex": "#a9a39a",
       "checked": "2026-11-23"
+    },
+    {
+      "code": "H1247 ST17",
+      "name": "Graphite Sheffield Acacia",
+      "brand": "Egger",
+      "family": "grey oak",
+      "describe": "dark graphite grey acacia woodgrain",
+      "exVat": 96.39,
+      "thick": 18,
+      "url": "https://cworkshop.co.uk/sheet-materials/egger/h1247-st17-graphite-sheffield-acacia-chipboard-2800-x-2070mm/18mm/",
+      "hex": "#58544f",
+      "checked": "2026-11-30"
     }
   ],
   "basket": {
