@@ -38,7 +38,7 @@ export function secOfScreen(name: string): SecId | undefined {
   if (name === 'timeline' || name === 'board' || name === 'made') return 'timeline';
   if (name === 'whatsapp' || name === 'wa-chat') return 'whatsapp';
   if (['stats', 'stats-blog', 'stats-page', 'sales'].includes(name)) return 'website';
-  if (['posts', 'post', 'job', 'new', 'kit', 'social'].includes(name)) return 'photos';
+  if (['posts', 'cos-posts', 'post', 'job', 'new', 'kit', 'social'].includes(name)) return 'photos';
   return undefined;
 }
 
