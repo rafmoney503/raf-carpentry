@@ -86,7 +86,9 @@ export function problemText(error?: string, detail?: string, at?: number) {
     case 'outlook-error':
       return `Microsoft sent back an error${detail ? `: ${detail}` : '.'}${/Drafts/.test(detail ?? '') ? ' Your reply is in Drafts in Outlook.' : ''}`;
     case 'too-big':
-      return 'Over 4 MB, too big to send from here. Add it to the job in ServiceM8 itself.';
+      return `Too big to send from here${detail ? ` (${detail})` : ''}. Add it to the job in ServiceM8 itself.`;
+    case 'gone':
+      return 'WhatsApp doesn’t have this file any more. Save it from the chat on your phone and add it to the job in ServiceM8.';
     case 'type':
       return 'Only photos and PDFs go to ServiceM8 from here.';
     case 'no-pin':

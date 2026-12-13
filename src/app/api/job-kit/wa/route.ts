@@ -3,6 +3,7 @@ import { createTemplate, d360SetUp, D360Error, getWebhook, listTemplates, sendTe
 import { hookUrl, keepFile, runRead, waRpc, waStoreSetUp } from '@/lib/wa-server';
 import { digits, fillTemplate, TEMPLATES, windowLeft, type LiveMsg } from '@/lib/wa-live';
 import { SyncError } from '@/lib/job-kit-sync-server';
+import { attachToJob } from '@/lib/wa-attach';
 
 /* Live WhatsApp for the Job Kit, behind the PIN (src/lib/wa-live.ts says what it is):
      status          is it linked, is the webhook pointing here, how much is kept, the templates
@@ -10,6 +11,8 @@ import { SyncError } from '@/lib/job-kit-sync-server';
      pull {since}    chats and messages changed since the device's last pull (the last 30 days)
      thread {wa}     one chat's messages (the older ones a pull leaves out)
      file {id}       a photo or PDF (fetched from WhatsApp now if it wasn't copied yet)
+     attach {id, job, key, name}  a photo or PDF straight from WhatsApp onto a ServiceM8 job (the phone never holds
+                             it, so a PDF over 4 MB goes too)
      state {wa, state, at}   Raf's ticks, customer and trips to ServiceM8 for a chat, shared with the computer
      read {wa}       Claude reads the chat now; pending: the chats waiting for it
      send {wa, text}         words, within 24 hours of their last message (refused here first when it's past them:
@@ -90,6 +93,10 @@ export async function POST(req: Request) {
       }
       if (!f?.b64 || !f.mime) return Response.json({ error: 'gone' }, { status: 404 });
       return new Response(Buffer.from(f.b64, 'base64'), { headers: { 'content-type': f.mime, 'cache-control': 'private, max-age=86400' } });
+    }
+    if (action === 'attach') {
+      const r = await attachToJob({ id: String(b.id ?? '').slice(0, 200), job: String(b.job ?? ''), key: String(b.key ?? '').slice(0, 200), name: String(b.name ?? '') }, linked);
+      return Response.json(r.ok ? r : { error: r.error, detail: r.detail }, { status: r.ok ? 200 : r.status });
     }
     if (action === 'read') {
       if (!isWa(b.wa)) return Response.json({ error: 'bad' }, { status: 400 });
