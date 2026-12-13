@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import Image from 'next/image';
+import SantaHat, { XMAS } from './SantaHat';
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
 import { BUILD_IT_IN_3D_URL, PHONE_DISPLAY, PHONE_HREF, QUOTE_HREF } from '@/lib/site';
@@ -178,8 +179,11 @@ export default function Navbar({ menu = {}, barQuote = false }: { menu?: Record<
             if (pathname === '/') playRaf();
           }}
         >
-          <span className="h-9 w-9 flex-none overflow-hidden rounded-full bg-[#f4f1ea] ring-1 ring-line-strong">
-            <Image src="/images/r-logo-final.png" alt="" width={36} height={36} className="h-full w-full object-cover" />
+          <span className="relative h-9 w-9 flex-none">
+            <span className="block h-9 w-9 overflow-hidden rounded-full bg-[#f4f1ea] ring-1 ring-line-strong">
+              <Image src="/images/r-logo-final.png" alt="" width={36} height={36} className="h-full w-full object-cover" />
+            </span>
+            {XMAS ? <SantaHat /> : null}
           </span>
           {/* Very narrow phones (under 350 px) show the R only, so the header never runs off the side. While the small
               spirit level is docked the name makes way for it at every width (the menu bar is full from 1024 px); with

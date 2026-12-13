@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import SantaHat, { XMAS } from './SantaHat';
 import SocialIcon, { networkOf } from './SocialIcon';
 import { CosMark, RsMark } from './AlsoByMe';
 import { CABINETOS_URL, COMPANY, GOOGLE_REVIEWS_URL, RAFAL_SOLUTIONS_URL, whatsappText, whatsappUrl } from '@/lib/site';
@@ -47,8 +48,11 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-12 md:gap-x-6">
           <div className="col-span-2 md:col-span-4">
             <Link href="/" className="flex items-center gap-3 text-[17px] font-semibold tracking-tight">
-              <span className="h-9 w-9 flex-none overflow-hidden rounded-full bg-[#f4f1ea] ring-1 ring-line-strong">
-                <Image src="/images/r-logo-final.png" alt="" width={36} height={36} className="h-full w-full object-cover" />
+              <span className="relative h-9 w-9 flex-none">
+                <span className="block h-9 w-9 overflow-hidden rounded-full bg-[#f4f1ea] ring-1 ring-line-strong">
+                  <Image src="/images/r-logo-final.png" alt="" width={36} height={36} className="h-full w-full object-cover" />
+                </span>
+                {XMAS ? <SantaHat /> : null}
               </span>
               Raf Carpentry
             </Link>

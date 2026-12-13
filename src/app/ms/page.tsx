@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import SantaHat, { XMAS } from '@/components/SantaHat';
 import type { CSSProperties, ReactNode } from 'react';
 import type { Metadata } from 'next';
 import SocialIcon, { networkOf } from '@/components/SocialIcon';
@@ -485,8 +486,11 @@ export default function MiniSite() {
 
       <div className="flex flex-1 flex-col px-[18px] pb-7">
         <div className="relative -mt-11 flex flex-col items-center text-center">
-          <div className="h-[84px] w-[84px] overflow-hidden rounded-full border-[3px] border-paper bg-[#f4f1ea] ring-1 ring-line-strong">
-            <Image src="/images/r-logo-final.png" alt="Raf Carpentry logo" width={84} height={84} className="h-full w-full object-cover" priority />
+          <div className="relative h-[84px] w-[84px]">
+            <div className="h-[84px] w-[84px] overflow-hidden rounded-full border-[3px] border-paper bg-[#f4f1ea] ring-1 ring-line-strong">
+              <Image src="/images/r-logo-final.png" alt="Raf Carpentry logo" width={84} height={84} className="h-full w-full object-cover" priority />
+            </div>
+            {XMAS ? <SantaHat /> : null}
           </div>
           <h1 className="mt-3 font-display text-[27px] font-[680] tracking-[-0.02em]">{d.title}</h1>
           <p className="mt-0.5 text-[14.5px] text-muted">{d.subtitle}</p>
