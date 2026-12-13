@@ -371,9 +371,29 @@ export const pending = (s: WaSend) => s.files.filter((f) => !s.sent.includes(f) 
 export const sendBusy = (s: WaSend) => pending(s).length > 0 || (Boolean(s.note) && !s.noteDone) || !s.touched;
 
 let running = false;
+/* A live chat's file goes from WhatsApp to ServiceM8 on the server (src/lib/wa-attach.ts): PDFs always, so one over
+   4 MB goes too, and a photo this device can't get. */
+async function uploadLive(chat: string, s: WaSend, name: string, msg: string): Promise<string> {
+  try {
+    const res = await fetch(WA_PATH, {
+      method: 'POST',
+      headers: { 'x-job-kit-pin': readPin(), 'content-type': 'application/json' },
+      body: JSON.stringify({ action: 'attach', id: msg, job: s.job, key: `${chat}:${name}`, name: `WhatsApp ${name.replace(/^\d{8}-/, '')}` }),
+      cache: 'no-store',
+    });
+    if (res.ok) return '';
+    const j = (await res.json().catch(() => ({}))) as { error?: string };
+    return j.error || 'error';
+  } catch {
+    return 'offline';
+  }
+}
 async function upload(chat: string, s: WaSend, name: string): Promise<string> {
+  const c = waChat(chat);
+  const msg = c?.live ? c.files.find((x) => x.name === name)?.msg : undefined;
+  if (msg && kindOf(name) === 'pdf') return uploadLive(chat, s, name, msg);
   const blob = await getWaFile(chat, name);
-  if (!blob) return 'gone';
+  if (!blob) return msg ? uploadLive(chat, s, name, msg) : 'gone';
   let body: Blob = blob;
   let sendName = name;
   if (kindOf(name) === 'photo') {
