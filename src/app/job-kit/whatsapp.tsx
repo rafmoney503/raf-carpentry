@@ -554,6 +554,11 @@ export function WaChatView({
   const same = useMemo(() => (client ? [] : sameCustomers(index, { name: isNumber(chat.name) ? '' : chat.name, mobile: theirMobile, email: '' })), [client, index, chat.name, theirMobile]);
   const hits = q.trim().length >= 2 ? searchClients(index, q).slice(0, 6) : [];
   const open = client ? jobs.filter((j) => j.client === client.uuid && (j.status === 'Quote' || j.status === 'Work Order')) : [];
+  // jobs this chat already went to, newest trip first: offered first, whoever is picked above
+  const before = useMemo(() => {
+    const ids = [...new Set([...chat.sends].sort((a, b) => b.at - a.at).map((t) => t.job))];
+    return ids.map((id) => jobs.find((j) => j.uuid === id)).filter((j): j is CurrentJob => Boolean(j));
+  }, [chat.sends, jobs]);
 
   const toggle = (id: string) => void updateChat(chat.id, (c) => ({ ...c, picked: c.picked.includes(id) ? c.picked.filter((x) => x !== id) : [...c.picked, id] }));
   const tickable = (m: WaMsg) => !m.system && !m.omitted && (Boolean(fileOf(chat, m)) || Boolean(m.text));
@@ -845,6 +850,8 @@ export function WaChatView({
           chat={chat}
           client={client}
           open={open}
+          before={before}
+          jobs={jobs}
           onClose={() => setSheet(false)}
           onNewJob={() => {
             setSheet(false);
@@ -1098,6 +1105,8 @@ function SendSheet({
   chat,
   client,
   open,
+  before,
+  jobs,
   onClose,
   onNewJob,
   onAddTo,
@@ -1106,6 +1115,8 @@ function SendSheet({
   chat: WaChat;
   client?: Client;
   open: CurrentJob[];
+  before: CurrentJob[];
+  jobs: CurrentJob[];
   onClose: () => void;
   onNewJob: () => void;
   onAddTo: (j: CurrentJob) => void;
@@ -1122,6 +1133,27 @@ function SendSheet({
     return () => window.removeEventListener('keydown', esc);
   }, [onClose]);
   const files = filesWords(sel.photos, sel.pdfs);
+  const [q, setQ] = useState('');
+  const [finding, setFinding] = useState(false);
+  const shownIds = new Set([...before, ...open].map((j) => j.uuid));
+  const theirs = open.filter((j) => !before.some((b) => b.uuid === j.uuid));
+  const found = finding ? findJob(jobs, q).filter((j) => !shownIds.has(j.uuid)) : [];
+  const jobButton = (j: CurrentJob, why: string, main = false) => (
+    <button key={j.uuid} type="button" className={`jk-wa-choice${main ? ' is-main' : ''}`} data-wa-add-job={j.number} onClick={() => onAddTo(j)}>
+      <span className="block font-semibold">
+        Add to #{j.number}: {j.name}
+      </span>
+      <span className={`block text-[13.5px] leading-snug${main ? '' : ' text-muted'}`}>
+        {[whatOf(j.description), j.status, why].filter(Boolean).join(' · ')}. The messages as a note{files ? `, the ${files} in its diary` : ''}.
+      </span>
+    </button>
+  );
+  const newJob = (
+    <button type="button" className={`jk-wa-choice${before.length ? '' : ' is-main'}`} onClick={onNewJob}>
+      <span className="block font-semibold">New job{client ? ` for ${client.name}` : ''}</span>
+      <span className={`block text-[13.5px] leading-snug${before.length ? ' text-muted' : ''}`}>A Quote job with the messages as its description{files ? `, the ${files} in its diary` : ''}. You check it first.</span>
+    </button>
+  );
   return (
     <div className="jk-key-back" onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-labelledby="jk-wa-send" className="jk-key" onClick={(e) => e.stopPropagation()}>
@@ -1133,21 +1165,30 @@ function SendSheet({
           {files ? `, ${files}` : ''}
           {client ? `, for ${client.name}` : ''}.
         </p>
-        <div className="mt-4 grid gap-2.5">
-          <button type="button" className="jk-wa-choice is-main" onClick={onNewJob}>
-            <span className="block font-semibold">New job{client ? ` for ${client.name}` : ''}</span>
-            <span className="block text-[13.5px] leading-snug">A Quote job with the messages as its description{files ? `, the ${files} in its diary` : ''}. You check it first.</span>
-          </button>
-          {open.map((j) => (
-            <button key={j.uuid} type="button" className="jk-wa-choice" onClick={() => onAddTo(j)}>
-              <span className="block font-semibold">
-                Add to #{j.number}: {whatOf(j.description) || 'their job'}
-              </span>
-              <span className="block text-[13.5px] leading-snug text-muted">
-                {j.status} · the messages as a note{files ? `, the ${files} in its diary` : ''}.
-              </span>
+        <div className="mt-4 grid max-h-[60vh] gap-2.5 overflow-y-auto">
+          {before.map((j, i) => jobButton(j, 'this chat went here before', i === 0))}
+          {newJob}
+          {theirs.map((j) => jobButton(j, 'their open job'))}
+          {finding ? (
+            <div className="grid gap-2" data-wa-find-job>
+              <input
+                autoFocus
+                type="search"
+                className="h-11 w-full rounded-sm border border-line-strong bg-mount px-3 text-[15px]"
+                placeholder="Name, job number or area"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                aria-label="Find a job"
+              />
+              {found.map((j) => jobButton(j, ''))}
+              {q.trim() && !found.length ? <p className="text-[13.5px] text-muted">No job matches that in Current jobs.</p> : null}
+            </div>
+          ) : (
+            <button type="button" className="jk-wa-choice" data-wa-pick-job onClick={() => setFinding(true)}>
+              <span className="block font-semibold">Add to another job…</span>
+              <span className="block text-[13.5px] leading-snug text-muted">Find it by name, job number or area.</span>
             </button>
-          ))}
+          )}
           {sel.photos && !chat.remote ? (
             <button type="button" className="jk-wa-choice" onClick={onDesign}>
               <span className="block font-semibold">A 3D design request from the photos</span>
@@ -1159,7 +1200,6 @@ function SendSheet({
             </p>
           ) : null}
         </div>
-        {!client ? <p className="mt-3 font-mono text-[12px] leading-snug text-faint">Pick who it is above to add to one of their open jobs.</p> : null}
         <button type="button" className="btn btn-ghost mt-4 w-full" onClick={onClose}>
           Not yet
         </button>
@@ -1204,6 +1244,22 @@ export function WaJobBox({ chats, job, onOpen }: { chats: WaChat[]; job: string;
       </ul>
     </section>
   );
+}
+
+/* Current jobs matching what's typed: every word in the name, area, address, description or number. */
+const foldJ = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const JOB_ORDER: Record<string, number> = { Quote: 0, 'Work Order': 1, Completed: 2, Unsuccessful: 3 };
+function findJob(list: CurrentJob[], q: string): CurrentJob[] {
+  const words = foldJ(q).split(/\s+/).filter(Boolean);
+  const newest = (a: CurrentJob, b: CurrentJob) => (b.created ?? '').localeCompare(a.created ?? '');
+  if (!words.length) return list.filter((j) => j.status === 'Quote' || j.status === 'Work Order').sort(newest).slice(0, 6);
+  return list
+    .filter((j) => {
+      const hay = foldJ(`${j.name} ${j.area} ${j.address} ${j.description} ${j.number} #${j.number}`);
+      return words.every((w) => hay.includes(w));
+    })
+    .sort((a, b) => (JOB_ORDER[a.status] ?? 9) - (JOB_ORDER[b.status] ?? 9) || newest(a, b))
+    .slice(0, 8);
 }
 
 /* What an added-to-a-job trip carries. */
