@@ -19,8 +19,8 @@
     "Hanging rail",
     "Bedroom"
   ],
-  "summary": "Seventeen made to measure fronts for a wall of wardrobes in Bounds Green: glazed shaker style doors, panelled top doors and three drawer fronts, each cut from a single MDF board.",
-  "intro": "A bedroom in Bounds Green where the wardrobe carcasses were already in, wall to wall across a 3567 mm alcove: open shelves at the left end, then four bays with hanging rails, a stack of drawers in the middle and a row of top boxes, one of them round the air conditioning unit. What the client wanted was the doors. There are seventeen fronts in all: seven tall doors with a glazed top and a panel at the bottom, seven panelled doors across the top boxes, and three drawer fronts. Each one is cut from a single board of 18 mm MDF: the openings are cut out, a rebate is routed round the back of each opening, and the panel or the glass sits in that rebate from behind. The doors overlay the carcasses and drop 60 mm into the plinth for a shadow gap, and they are left in bare MDF, ready for the decorator.",
+  "summary": "Fifteen made to measure fronts for a wall of wardrobes in Bounds Green: glazed shaker style doors, panelled top doors and three drawer fronts, each cut from a single MDF board.",
+  "intro": "A bedroom in Bounds Green where the wardrobe carcasses were already in, wall to wall across a 3567 mm alcove: open shelves at the left end, then four bays with hanging rails, a stack of drawers in the middle and a row of top boxes, one of them round the air conditioning unit. What the client wanted was the doors. There are fifteen fronts in all: seven tall doors with a glazed top and a panel at the bottom, five panelled doors across the top boxes, and three drawer fronts. The top door over the air conditioning unit looks like three doors but is one front that lifts up, so the whole unit can be reached. Each one is cut from a single board of 18 mm MDF: the openings are cut out, a rebate is routed round the back of each opening, and the panel or the glass sits in that rebate from behind. The doors overlay the carcasses and drop 60 mm into the plinth for a shadow gap, and they are left in bare MDF, ready for the decorator.",
   "cover": {
     "src": "/images/projects/wardrobe-fronts-bounds-green/cover-75c0f14e.jpg",
     "w": 1200,
@@ -42,7 +42,7 @@
     },
     {
       "label": "Fronts",
-      "value": "7 tall doors, 7 top doors, 3 drawer fronts"
+      "value": "7 tall doors, 5 top doors, 3 drawer fronts"
     },
     {
       "label": "Doors",
@@ -246,7 +246,7 @@
   "blogSlug": "wardrobe-fronts-bounds-green",
   "jobKit": "2026-12-wardrobe-fronts-bounds-green-bounds-green-y6v5",
   "model3d": {
-    "src": "/models/wardrobe-fronts-bounds-green-66ac584f.glb",
+    "src": "/models/wardrobe-fronts-bounds-green-64e4dab5.glb",
     "poster": {
       "src": "/images/projects/wardrobe-fronts-bounds-green/model-3d-4e6d5ada.jpg",
       "w": 1600,
@@ -254,7 +254,7 @@
       "alt": "3D model of the wall of wardrobes with glazed shaker style doors, panelled top doors and three drawer fronts"
     },
     "title": "The wardrobes in 3D",
-    "text": "The wall of wardrobes drawn to the sizes on the build plan: bays of 525, 842, 842, 842 and 421 mm across a 3567 mm alcove, a 95 mm plinth, 2070 mm lower carcasses and 370 mm top boxes. The width of the door frames and the panel heights are read off the photos. Open the doors and drawers to see the rails and shelves inside, or take it apart to see the one-board doors with their glass and panels behind.",
+    "text": "The wall of wardrobes drawn to the sizes on the build plan: bays of 525, 842, 842, 842 and 421 mm across a 3567 mm alcove, a 95 mm plinth, 2070 mm lower carcasses and 370 mm top boxes. The width of the door frames and the panel heights are read off the photos. Open the doors and drawers to see the rails and shelves inside and the top door over the air conditioning unit lift up, or take it apart to see the one-board doors with their glass and panels behind.",
     "shape": "tall"
   }
 }

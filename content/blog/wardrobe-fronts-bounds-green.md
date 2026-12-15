@@ -1,5 +1,5 @@
 ---
-title: Seventeen wardrobe fronts, each cut from one board
+title: Fifteen wardrobe fronts, each cut from one board
 date: 2026-12-15T18:00:00.000Z
 excerpt: 'A wall of wardrobes in Bounds Green already had its carcasses. The client wanted the doors: glazed shaker style doors, panelled top doors and drawer fronts, each made from a single MDF board.'
 category: Projects
@@ -19,9 +19,9 @@ A bedroom in Bounds Green with a wall of wardrobes already in place: open shelve
 
 *Before: everything in, nothing on the front.*
 
-## Seventeen fronts
+## Fifteen fronts
 
-Seven tall doors, five of them with a glazed top and a panel at the bottom, two shorter ones over the drawers glazed all the way. Seven panelled doors across the top boxes. Three drawer fronts. They overlay the carcasses and drop 60 mm into the plinth, so there is a shadow gap at the floor.
+Seven tall doors, five of them with a glazed top and a panel at the bottom, two shorter ones over the drawers glazed all the way. Five panelled doors across the top boxes. The one over the air conditioning unit looks like three doors but is a single front that lifts up, so the whole unit can be reached. Three drawer fronts. They overlay the carcasses and drop 60 mm into the plinth, so there is a shadow gap at the floor.
 
 ## One board per door
 
