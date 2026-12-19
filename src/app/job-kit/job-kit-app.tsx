@@ -34,6 +34,7 @@ import JobCalc from './job-calc';
 import { CALC_NAMES, calcKindsFor } from '@/lib/job-calculators';
 import { PostsList, PostView, postedEverywhere, type Pack } from './posts';
 import { CosSocialKit } from './cos-social';
+import { CosVideos, videosLine, type CosVideo } from './cos-videos';
 import { designFor, DesignsList, DesignView, designState, fetchDesigns, kitJobFor, NewDesign, savedLibrary, savedReady, similarDesigns, type DesignsReady } from './designs';
 import { DesignPlaces } from './design-places';
 import { Library, type LibraryJob } from './library';
@@ -129,6 +130,7 @@ type Screen =
   | { name: 'settings' }
   | { name: 'posts' }
   | { name: 'cos-posts' } // CabinetOS Social Kit (cos-social.tsx)
+  | { name: 'cos-videos' } // CabinetOS videos to film for YouTube (cos-videos.tsx)
   | { name: 'post'; slug: string }
   | { name: 'designs' }
   | { name: 'design'; id: string }
@@ -269,7 +271,7 @@ const parentOf = (s: Screen): Screen =>
           : { name: 'home' };
 const backLabel = (s: Screen) => {
   const p = parentOf(s).name;
-  return p === 'stats-blog' ? 'Blog stats' : p === 'stats' ? 'Stats' : p === 'designs' ? 'Designs' : p === 'design' ? 'Design' : p === 'job' ? 'Job Kit job' : p === 'posts' ? 'Posts' : p === 'cos-posts' ? 'CabinetOS posts' : p === 'current' ? 'Current jobs' : p === 'diary' ? 'Diary' : p === 'timeline' ? 'Timeline' : p === 'board' ? 'Board' : p === 'made' ? 'Jobs made' : p === 'whatsapp' ? 'WhatsApp' : p === 'wa-chat' ? 'Chat' : p === 'sm8' ? 'Job' : p === 'customer' ? 'Customer' : p === 'inbox' ? 'Inbox' : p === 'email' ? 'Email' : p === 'quotes' ? 'Quotes' : 'Today';
+  return p === 'stats-blog' ? 'Blog stats' : p === 'stats' ? 'Stats' : p === 'designs' ? 'Designs' : p === 'design' ? 'Design' : p === 'job' ? 'Job Kit job' : p === 'posts' ? 'Posts' : p === 'cos-posts' ? 'CabinetOS posts' : p === 'cos-videos' ? 'CabinetOS videos' : p === 'current' ? 'Current jobs' : p === 'diary' ? 'Diary' : p === 'timeline' ? 'Timeline' : p === 'board' ? 'Board' : p === 'made' ? 'Jobs made' : p === 'whatsapp' ? 'WhatsApp' : p === 'wa-chat' ? 'Chat' : p === 'sm8' ? 'Job' : p === 'customer' ? 'Customer' : p === 'inbox' ? 'Inbox' : p === 'email' ? 'Email' : p === 'quotes' ? 'Quotes' : 'Today';
 };
 
 const thisMonth = () => {
@@ -283,7 +285,7 @@ const SCREEN_KEY = 'raf_jobkit_screen';
 function loadScreen(): Screen {
   try {
     const s = JSON.parse(sessionStorage.getItem(SCREEN_KEY) || localStorage.getItem(SCREEN_KEY) || 'null') as Screen | null;
-    if (s && ['home', 'personal', 'job', 'settings', 'posts', 'cos-posts', 'post', 'designs', 'design', 'current', 'sm8', 'diary', 'timeline', 'board', 'whatsapp', 'wa-chat', 'library', 'customer', 'inbox', 'email', 'stats', 'stats-blog', 'stats-page', 'kit', 'social', 'quotes', 'quote', 'quote-prices', 'cworkshop', 'concept', 'claude', 'sales', 'assistant', 'review', 'receipt', 'made'].includes(s.name)) return s;
+    if (s && ['home', 'personal', 'job', 'settings', 'posts', 'cos-posts', 'cos-videos', 'post', 'designs', 'design', 'current', 'sm8', 'diary', 'timeline', 'board', 'whatsapp', 'wa-chat', 'library', 'customer', 'inbox', 'email', 'stats', 'stats-blog', 'stats-page', 'kit', 'social', 'quotes', 'quote', 'quote-prices', 'cworkshop', 'concept', 'claude', 'sales', 'assistant', 'review', 'receipt', 'made'].includes(s.name)) return s;
   } catch {
     /* no storage */
   }
@@ -1042,6 +1044,23 @@ export default function JobKitApp({ done = {}, posts = [], models = [], kinds = 
     [designs],
   );
 
+  /* A CabinetOS video's clips go through a Job Kit job of its own (area 'CabinetOS'), made the first time. */
+  const filmCosVideo = async (v: CosVideo) => {
+    const what = `CabinetOS video: ${v.title}`;
+    const have = jobs.find((j) => j.kind !== 'design' && j.what === what && j.area === 'CabinetOS');
+    if (have) {
+      go({ name: 'job', id: have.id, tab: 'clips' });
+      return;
+    }
+    const month = new Date().toISOString().slice(0, 7);
+    const now = Date.now();
+    const j: Job = { id: newJobId(month, `cabinetos video ${v.id}`, 'cabinetos'), what, area: 'CabinetOS', month, kinds: [], notes: { ...emptyNotes(), talk: `${v.hook}\n\nShots: ${v.shots.map((s, n) => `${n + 1}. ${s.type === 'film' ? 'I film' : 'from the app'}: ${s.text}`).join(' ')}` }, createdAt: now, updatedAt: now, seq: 0 };
+    await putJob(j);
+    await reload();
+    wake(QUIET_START);
+    go({ name: 'job', id: j.id, tab: 'clips' });
+  };
+
   /* Off this phone and the computer (sync.ts; a device still sending a job's photos keeps it): the inbox and the website keep everything. */
   const removeJobs = useCallback(
     async (ids: string[]) => {
@@ -1214,6 +1233,7 @@ export default function JobKitApp({ done = {}, posts = [], models = [], kinds = 
                 posts={posts}
                 onPosts={() => go({ name: 'posts' })}
                 onCosPosts={() => go({ name: 'cos-posts' })}
+                onCosVideos={() => go({ name: 'cos-videos' })}
                 onClear={removeJobs}
                 sm8={diarySm8}
                 marks={marks}
@@ -1885,6 +1905,8 @@ export default function JobKitApp({ done = {}, posts = [], models = [], kinds = 
               />
             ) : screen.name === 'cos-posts' ? (
               <CosSocialKit />
+            ) : screen.name === 'cos-videos' ? (
+              <CosVideos onFilm={filmCosVideo} />
             ) : screen.name === 'posts' ? (
               <PostsList packs={posts} onOpen={(slug) => go({ name: 'post', slug })} />
             ) : screen.name === 'post' ? (
@@ -2238,6 +2260,7 @@ function Home({
   posts,
   onPosts,
   onCosPosts,
+  onCosVideos,
   onClear,
   sm8,
   marks,
@@ -2286,6 +2309,7 @@ function Home({
   posts: Pack[];
   onPosts: () => void;
   onCosPosts: () => void;
+  onCosVideos: () => void;
   onClear: (ids: string[]) => Promise<void>;
   sm8: Sm8;
   marks: Marks;
@@ -2519,6 +2543,7 @@ function Home({
         <div className="px-4 pb-4">
           {posts.length ? <HomeRow onClick={onPosts} title="Posts for Instagram, TikTok and YouTube" line={postsLine(posts)} /> : null}
           <HomeRow onClick={onCosPosts} title="CabinetOS posts" line="Make a post from a CabinetOS screen" />
+          <HomeRow onClick={onCosVideos} title="CabinetOS videos" line={videosLine()} />
           <HomeRow onClick={onSocial} title="Social media" line={socialLine(social)} truncate />
           <KitJobs heading jobs={jobs} items={items} done={done} onClear={onClear} onNew={onNew} onOpen={onOpen} />
         </div>

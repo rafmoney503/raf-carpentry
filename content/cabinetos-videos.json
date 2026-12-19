@@ -1,0 +1,668 @@
+{
+  "channel": "CabinetOS on YouTube: every feature, shown on a real job by the carpenter who built it.",
+  "note": "You film: on your phone, upright, 10 to 20 seconds a shot, talk if you like. From the app: made from CabinetOS for you, nothing to do.",
+  "videos": [
+    {
+      "id": "measure-to-cutlist",
+      "title": "From tape measure to cut list in 5 minutes",
+      "hook": "I measured this alcove 5 minutes ago. Here's the full cut list.",
+      "feature": "Build page, Cutlist",
+      "length": "60 s",
+      "shots": [
+        {
+          "id": "s1",
+          "type": "film",
+          "text": "You measuring an alcove: width at three heights, then the ceiling.",
+          "secs": 12
+        },
+        {
+          "id": "s2",
+          "type": "screen",
+          "text": "New project, Fitted, opening sizes typed in.",
+          "secs": 8
+        },
+        {
+          "id": "s3",
+          "type": "screen",
+          "text": "Add unit: a wardrobe, 2 doors, shelves and a rail.",
+          "secs": 10
+        },
+        {
+          "id": "s4",
+          "type": "screen",
+          "text": "Cutlist page scrolling: every part with its code and size.",
+          "secs": 8
+        },
+        {
+          "id": "s5",
+          "type": "film",
+          "text": "You holding the phone with the cut list, saying: that's what goes to the cutting company.",
+          "secs": 10
+        },
+        {
+          "id": "s6",
+          "type": "screen",
+          "text": "End card: Try it free, cabinetos.co.uk.",
+          "secs": 4
+        }
+      ],
+      "description": "A fitted wardrobe from tape measure to a full cut list in CabinetOS, the cabinet design app made by a London carpenter. Every part sized by the same rules, ready for your cutting company. Free plan at cabinetos.co.uk"
+    },
+    {
+      "id": "board-layout",
+      "title": "How many boards do I actually need?",
+      "hook": "Stop guessing sheets. This lays every part out for you.",
+      "feature": "Optimise",
+      "length": "45 s",
+      "shots": [
+        {
+          "id": "s1",
+          "type": "film",
+          "text": "A stack of 18 mm boards in the van or workshop.",
+          "secs": 6
+        },
+        {
+          "id": "s2",
+          "type": "screen",
+          "text": "Optimise: the boards laid out, sheet count and waste %.",
+          "secs": 10
+        },
+        {
+          "id": "s3",
+          "type": "screen",
+          "text": "Switch method to Same sizes together, then Long strips offcuts.",
+          "secs": 10
+        },
+        {
+          "id": "s4",
+          "type": "screen",
+          "text": "A long offcut marked Keep, its size.",
+          "secs": 6
+        },
+        {
+          "id": "s5",
+          "type": "film",
+          "text": "You saying how many boards you ordered for the last job.",
+          "secs": 10
+        }
+      ],
+      "description": "CabinetOS lays every part on 2440 x 1220 boards, shows the waste and keeps long offcuts you can use again. cabinetos.co.uk"
+    },
+    {
+      "id": "part-labels",
+      "title": "Labelling every part before it leaves the saw",
+      "hook": "37 parts, 37 labels, one tap.",
+      "feature": "Optimise, Labels",
+      "length": "45 s",
+      "shots": [
+        {
+          "id": "s1",
+          "type": "screen",
+          "text": "Optimise, Labels button, the menu, Print labels.",
+          "secs": 8
+        },
+        {
+          "id": "s2",
+          "type": "film",
+          "text": "The Brother label printer printing a run of labels.",
+          "secs": 10
+        },
+        {
+          "id": "s3",
+          "type": "film",
+          "text": "Sticking a label on a cut panel, close up.",
+          "secs": 8
+        },
+        {
+          "id": "s4",
+          "type": "film",
+          "text": "Pile of labelled parts, you picking one by its code.",
+          "secs": 10
+        },
+        {
+          "id": "s5",
+          "type": "screen",
+          "text": "Board layout with the same code highlighted.",
+          "secs": 5
+        }
+      ],
+      "description": "Print a label for every part straight from the board layout: code, size, board and which sheet it came off. Brother QL-820NWB, 62 mm roll. cabinetos.co.uk"
+    },
+    {
+      "id": "cutting-company",
+      "title": "Sending a cut list to the cutting company (Cworkshop)",
+      "hook": "One button, the file their saw reads.",
+      "feature": "Exports, The cutting company",
+      "length": "40 s",
+      "shots": [
+        {
+          "id": "s1",
+          "type": "screen",
+          "text": "Export, Who is it for: The cutting company, ticks, Download.",
+          "secs": 10
+        },
+        {
+          "id": "s2",
+          "type": "screen",
+          "text": "The Excel open: decor codes, sizes, edging per edge.",
+          "secs": 8
+        },
+        {
+          "id": "s3",
+          "type": "film",
+          "text": "Delivery of cut boards arriving, or the Cworkshop pallet.",
+          "secs": 10
+        },
+        {
+          "id": "s4",
+          "type": "film",
+          "text": "You checking a delivered part's size with a tape against the cut list.",
+          "secs": 10
+        }
+      ],
+      "description": "CabinetOS exports the cut list in the format your cutting company's saw reads, edging on the right edges. cabinetos.co.uk"
+    },
+    {
+      "id": "client-3d-link",
+      "title": "I send clients a 3D link instead of a drawing",
+      "hook": "My client opened the doors of her wardrobe before I cut a single board.",
+      "feature": "Client 3D link",
+      "length": "45 s",
+      "shots": [
+        {
+          "id": "s1",
+          "type": "screen",
+          "text": "Export, Your client, Send the 3D link.",
+          "secs": 6
+        },
+        {
+          "id": "s2",
+          "type": "screen",
+          "text": "The 3D link on a phone: turning it, opening doors and drawers, sizes on.",
+          "secs": 14
+        },
+        {
+          "id": "s3",
+          "type": "film",
+          "text": "You on site saying how clients react when they see it.",
+          "secs": 12
+        },
+        {
+          "id": "s4",
+          "type": "screen",
+          "text": "Client comments pinned on a part, Approve design.",
+          "secs": 8
+        }
+      ],
+      "description": "Send your client a link to their furniture in 3D: they open doors, pull drawers, leave comments and approve the design. cabinetos.co.uk"
+    },
+    {
+      "id": "drawers",
+      "title": "Undermount drawers: the sizes worked out for you",
+      "hook": "The runner takes 27 mm under the drawer. CabinetOS knows.",
+      "feature": "Drawers window",
+      "length": "50 s",
+      "shots": [
+        {
+          "id": "s1",
+          "type": "film",
+          "text": "Close up of an undermount runner and a drawer box.",
+          "secs": 8
+        },
+        {
+          "id": "s2",
+          "type": "screen",
+          "text": "Drawers window: front and side views, heights each its own.",
+          "secs": 12
+        },
+        {
+          "id": "s3",
+          "type": "screen",
+          "text": "Runner lines on the side panel, the box sizes.",
+          "secs": 8
+        },
+        {
+          "id": "s4",
+          "type": "film",
+          "text": "You marking the runner line on a side panel and screwing the runner on.",
+          "secs": 14
+        }
+      ],
+      "description": "Drawer boxes, runner lines and gaps worked out from your runners. Side runners or undermount. cabinetos.co.uk"
+    },
+    {
+      "id": "shaker-doors",
+      "title": "Three ways to make a shaker door (and the cut list for each)",
+      "hook": "Frame and panel, base and border, or one board cut out.",
+      "feature": "Shaker doors window",
+      "length": "60 s",
+      "shots": [
+        {
+          "id": "s1",
+          "type": "film",
+          "text": "A finished shaker door on the bench.",
+          "secs": 6
+        },
+        {
+          "id": "s2",
+          "type": "screen",
+          "text": "Shaker doors window: switching between the three ways.",
+          "secs": 14
+        },
+        {
+          "id": "s3",
+          "type": "screen",
+          "text": "The cut list for each way: stiles, rails, panels, or base and border strips.",
+          "secs": 10
+        },
+        {
+          "id": "s4",
+          "type": "film",
+          "text": "Gluing a border onto a 12 mm base, or routing a cut-out frame.",
+          "secs": 15
+        }
+      ],
+      "description": "CabinetOS makes shaker doors as frame and panel, a base with a border glued on, or one board cut out with the panel behind. cabinetos.co.uk"
+    },
+    {
+      "id": "sliding-doors",
+      "title": "Sliding wardrobe doors: units lined up behind them",
+      "hook": "Pick the doors, the units line up behind them by themselves.",
+      "feature": "Sliding doors",
+      "length": "45 s",
+      "shots": [
+        {
+          "id": "s1",
+          "type": "screen",
+          "text": "Sliding doors card: opening, doors, One per door.",
+          "secs": 12
+        },
+        {
+          "id": "s2",
+          "type": "screen",
+          "text": "Doors closed, Slide each door, from above.",
+          "secs": 10
+        },
+        {
+          "id": "s3",
+          "type": "film",
+          "text": "A sliding door on its track being slid open on a real job.",
+          "secs": 10
+        }
+      ],
+      "description": "Sliding doors across the opening with the units behind them lined up, and every drawer checked to open. cabinetos.co.uk"
+    },
+    {
+      "id": "understairs",
+      "title": "Under-stairs storage, every board cut to the slope",
+      "hook": "Every board under these stairs is cut to the angle. Here's how I worked it out.",
+      "feature": "Under stairs",
+      "length": "75 s",
+      "shots": [
+        {
+          "id": "s1",
+          "type": "film",
+          "text": "The empty space under the stairs (Irek job photos or new footage).",
+          "secs": 8
+        },
+        {
+          "id": "s2",
+          "type": "screen",
+          "text": "Under stairs planner: the space, sections, a pull-out larder and drawers.",
+          "secs": 15
+        },
+        {
+          "id": "s3",
+          "type": "screen",
+          "text": "Sloped parts nested in pairs on the board layout.",
+          "secs": 8
+        },
+        {
+          "id": "s4",
+          "type": "film",
+          "text": "Fitting a sloped door, then the finished unit, doors opening.",
+          "secs": 15
+        }
+      ],
+      "description": "Under-stairs units in CabinetOS: bays, doors and drawers cut to the slope, sloped parts nested in pairs to save boards. cabinetos.co.uk"
+    },
+    {
+      "id": "check-before-cut",
+      "title": "The check I run before every cut",
+      "hook": "It caught a shelf that wouldn't fit before I cut it.",
+      "feature": "Check before you cut",
+      "length": "40 s",
+      "shots": [
+        {
+          "id": "s1",
+          "type": "screen",
+          "text": "Check before you cut: must-fix and worth a look items, a fix button.",
+          "secs": 12
+        },
+        {
+          "id": "s2",
+          "type": "film",
+          "text": "You saying what a wrong cut costs you in board and time.",
+          "secs": 12
+        },
+        {
+          "id": "s3",
+          "type": "screen",
+          "text": "Stand-up height check against the ceiling.",
+          "secs": 8
+        }
+      ],
+      "description": "Before you cut, CabinetOS checks for missing sizes, drawers that won't open, units that won't stand up under the ceiling and more. Always check sizes on site. cabinetos.co.uk"
+    },
+    {
+      "id": "assembly-guide",
+      "title": "An IKEA-style assembly guide for my own furniture",
+      "hook": "Every part, every step, printed for the fitter.",
+      "feature": "Exports, Drawings, Assembly",
+      "length": "45 s",
+      "shots": [
+        {
+          "id": "s1",
+          "type": "screen",
+          "text": "Drawings: What you need, then step pages, parts green.",
+          "secs": 12
+        },
+        {
+          "id": "s2",
+          "type": "film",
+          "text": "The printed guide on the workshop bench next to the parts.",
+          "secs": 8
+        },
+        {
+          "id": "s3",
+          "type": "film",
+          "text": "Assembling a carcass following the page.",
+          "secs": 15
+        }
+      ],
+      "description": "CabinetOS draws a step-by-step assembly guide from the cut list, for every unit type. cabinetos.co.uk"
+    },
+    {
+      "id": "3d-drawings",
+      "title": "3D drawings with every size, for the workshop",
+      "hook": "Shelf heights, runner lines, every door size. Printed.",
+      "feature": "3D drawings",
+      "length": "40 s",
+      "shots": [
+        {
+          "id": "s1",
+          "type": "screen",
+          "text": "3D drawings sheets: whole job, fronts, shelf heights, drawer bank.",
+          "secs": 14
+        },
+        {
+          "id": "s2",
+          "type": "film",
+          "text": "You marking shelf pin heights from the printed sheet.",
+          "secs": 12
+        }
+      ],
+      "description": "Whole-job 3D drawings with sizes, shelf heights and drawer runner lines, checked against the cut list. cabinetos.co.uk"
+    },
+    {
+      "id": "sketchup-extension",
+      "title": "Drawing a wardrobe in SketchUp in one minute",
+      "hook": "Type the sizes. Every board appears.",
+      "feature": "SketchUp extension",
+      "length": "60 s",
+      "shots": [
+        {
+          "id": "s1",
+          "type": "screen",
+          "text": "SketchUp: CabinetOS panel, a wardrobe built board by board.",
+          "secs": 15
+        },
+        {
+          "id": "s2",
+          "type": "screen",
+          "text": "Doors opening with the tool, Send to CabinetOS.",
+          "secs": 10
+        },
+        {
+          "id": "s3",
+          "type": "screen",
+          "text": "The project in CabinetOS with its cut list.",
+          "secs": 6
+        },
+        {
+          "id": "s4",
+          "type": "film",
+          "text": "You at the laptop saying how long it used to take by hand.",
+          "secs": 10
+        }
+      ],
+      "description": "The CabinetOS extension for SketchUp draws units board by board with real joinery, then sends them to CabinetOS for the cut list. cabinetos.co.uk/sketchup-extension"
+    },
+    {
+      "id": "phone-on-site",
+      "title": "CabinetOS on my phone on site",
+      "hook": "I changed a unit's width standing in the client's bedroom.",
+      "feature": "Phone app",
+      "length": "40 s",
+      "shots": [
+        {
+          "id": "s1",
+          "type": "film",
+          "text": "You on site opening CabinetOS from the phone's Home Screen.",
+          "secs": 8
+        },
+        {
+          "id": "s2",
+          "type": "screen",
+          "text": "Phone: Build, change a width, cut list updates.",
+          "secs": 12
+        },
+        {
+          "id": "s3",
+          "type": "screen",
+          "text": "Log in on a computer by scanning the QR code.",
+          "secs": 8
+        }
+      ],
+      "description": "Use CabinetOS on your phone on site and log the workshop computer in by scanning a code. cabinetos.co.uk/phone"
+    },
+    {
+      "id": "kitchen",
+      "title": "Planning a kitchen run, corners and worktop included",
+      "hook": "L corner, sink, dishwasher, one worktop across the run.",
+      "feature": "Kitchen tab",
+      "length": "60 s",
+      "shots": [
+        {
+          "id": "s1",
+          "type": "screen",
+          "text": "Add, Kitchen tab: L corner, base units, sink, dishwasher.",
+          "secs": 14
+        },
+        {
+          "id": "s2",
+          "type": "screen",
+          "text": "Each wall's front view and the plan from above.",
+          "secs": 10
+        },
+        {
+          "id": "s3",
+          "type": "screen",
+          "text": "Cut list: one run worktop with the sink cut-out noted.",
+          "secs": 8
+        },
+        {
+          "id": "s4",
+          "type": "film",
+          "text": "A kitchen you fitted, panning along the run.",
+          "secs": 10
+        }
+      ],
+      "description": "Kitchen units at UK standard sizes in CabinetOS, with corner units, appliance spaces and one worktop across the run. cabinetos.co.uk"
+    },
+    {
+      "id": "bench",
+      "title": "A storage bench with lift-up lids, worked out in 3D",
+      "hook": "L-shaped window seat, every lid, every board.",
+      "feature": "Bench",
+      "length": "50 s",
+      "shots": [
+        {
+          "id": "s1",
+          "type": "screen",
+          "text": "Bench window: shape, sizes, under, back rest, seat steps.",
+          "secs": 15
+        },
+        {
+          "id": "s2",
+          "type": "screen",
+          "text": "3D: lift the lids, take it apart, person sitting.",
+          "secs": 12
+        },
+        {
+          "id": "s3",
+          "type": "film",
+          "text": "A bench or window seat you built, lid lifting.",
+          "secs": 10
+        }
+      ],
+      "description": "Line, L or U-shaped storage benches with lids, drawers or doors, and a back rest at the angle you want. cabinetos.co.uk"
+    },
+    {
+      "id": "real-job-story",
+      "title": "From the client's message to fitted: a real job in CabinetOS",
+      "hook": "This is every step of a real job, start to finish.",
+      "feature": "Whole workflow",
+      "length": "3 to 5 min",
+      "shots": [
+        {
+          "id": "s1",
+          "type": "film",
+          "text": "The empty space and you measuring.",
+          "secs": 20
+        },
+        {
+          "id": "s2",
+          "type": "screen",
+          "text": "Building the units, cut list, board layout.",
+          "secs": 40
+        },
+        {
+          "id": "s3",
+          "type": "screen",
+          "text": "Client 3D link and approval.",
+          "secs": 20
+        },
+        {
+          "id": "s4",
+          "type": "film",
+          "text": "Boards arriving, labelling, assembly in the workshop.",
+          "secs": 40
+        },
+        {
+          "id": "s5",
+          "type": "film",
+          "text": "Fitting on site, scribing, the reveal.",
+          "secs": 40
+        },
+        {
+          "id": "s6",
+          "type": "film",
+          "text": "You to camera: what CabinetOS saved on this job.",
+          "secs": 20
+        }
+      ],
+      "description": "A full fitted wardrobe job from first message to fitted, planned in CabinetOS. cabinetos.co.uk"
+    },
+    {
+      "id": "price-quote",
+      "title": "Pricing a job from the cut list",
+      "hook": "Boards, edging, hinges, runners. The price adds itself up.",
+      "feature": "Price tab",
+      "length": "45 s",
+      "shots": [
+        {
+          "id": "s1",
+          "type": "screen",
+          "text": "Price tab: boards from Cworkshop, edging per metre, hardware lines.",
+          "secs": 14
+        },
+        {
+          "id": "s2",
+          "type": "screen",
+          "text": "Client quote PDF.",
+          "secs": 8
+        },
+        {
+          "id": "s3",
+          "type": "film",
+          "text": "You saying how you used to price from a spreadsheet.",
+          "secs": 12
+        }
+      ],
+      "description": "The Price tab counts the boards, edging and hardware from the cut list and makes the client quote. cabinetos.co.uk"
+    },
+    {
+      "id": "ask-cabinetos",
+      "title": "Ask CabinetOS: help inside the app",
+      "hook": "Ask it how to build something, it draws you a design.",
+      "feature": "Ask CabinetOS",
+      "length": "40 s",
+      "shots": [
+        {
+          "id": "s1",
+          "type": "screen",
+          "text": "Ask CabinetOS: a question, the answer with a link.",
+          "secs": 12
+        },
+        {
+          "id": "s2",
+          "type": "screen",
+          "text": "Asking for a table: the design card, Add to this project.",
+          "secs": 14
+        },
+        {
+          "id": "s9",
+          "type": "film",
+          "text": "You at the laptop or on your phone asking it a real question from a job.",
+          "secs": 10
+        }
+      ],
+      "description": "Ask CabinetOS answers questions about the app and your account, and offers furniture designs from parts. cabinetos.co.uk"
+    },
+    {
+      "id": "schools",
+      "title": "CabinetOS for school Design & Technology",
+      "hook": "Pupils design real furniture, get a real cut list, for free.",
+      "feature": "Schools",
+      "length": "45 s",
+      "shots": [
+        {
+          "id": "s1",
+          "type": "screen",
+          "text": "My classes: add students, print login cards.",
+          "secs": 12
+        },
+        {
+          "id": "s2",
+          "type": "screen",
+          "text": "A pupil scanning their card on a phone, logged in.",
+          "secs": 8
+        },
+        {
+          "id": "s3",
+          "type": "screen",
+          "text": "A simple unit, its cut list and 3D.",
+          "secs": 12
+        },
+        {
+          "id": "s4",
+          "type": "film",
+          "text": "You to camera: why you made it free for schools.",
+          "secs": 12
+        }
+      ],
+      "description": "CabinetOS is free for schools in return for a link from the school's website. Teachers add pupils, pupils log in with a card. cabinetos.co.uk/schools"
+    }
+  ]
+}
