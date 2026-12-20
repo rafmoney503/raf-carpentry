@@ -273,8 +273,10 @@
       "metaTitle": "Kitchen fitting and pantry cupboards in London | Raf Carpentry",
       "metaDescription": "Kitchen fitting in London, plus the made-to-measure pieces around a kitchen: pantry cupboards, V-groove panelling and a curved bay seat.",
       "summary": "Kitchen fitting, pantry cupboards, panelling and seating.",
-      "intro": "I fit kitchens, and I build the pieces that make a kitchen work around them: tall pantry cupboards, panelling and seating. The jobs below are some of those pieces.",
-      "matchTypes": [],
+      "intro": "I fit kitchens, and I build the pieces that make a kitchen work around them: tall pantry cupboards, panelling and seating. The jobs below show both, from a whole birch ply kitchen in Highgate to a single cupboard.",
+      "matchTypes": [
+        "Kitchens"
+      ],
       "matchTags": [
         "Kitchen",
         "Pantry"
@@ -282,7 +284,7 @@
       "points": [
         {
           "title": "Kitchen fitting",
-          "description": "Tell me about your kitchen in the brief and I will come and talk it through."
+          "description": "A whole kitchen, like the birch ply galley in Highgate: units, fronts, worktops and shelves."
         },
         {
           "title": "Pantry cupboards",
@@ -311,7 +313,7 @@
           "answer": "Photos of the kitchen, rough sizes and what you have in mind. Plan your project lists it all, and the brief there puts it into one message."
         }
       ],
-      "image": "/images/projects/kitchen-panelling-crouch-end/cover.jpg"
+      "image": "/images/projects/birch-ply-kitchen-highgate/cover-d9054c74.jpg"
     },
     {
       "slug": "cupboards-and-storage",

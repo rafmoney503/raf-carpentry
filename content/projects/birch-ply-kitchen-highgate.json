@@ -1,0 +1,317 @@
+{
+  "slug": "birch-ply-kitchen-highgate",
+  "order": 0,
+  "title": "Birch ply galley kitchen",
+  "area": "Highgate",
+  "finished": "2026-12",
+  "type": "Kitchens",
+  "tags": [
+    "Kitchen",
+    "Kitchens",
+    "Galley kitchen",
+    "Birch ply",
+    "Plywood",
+    "Worktops",
+    "Drawers",
+    "Wall cupboards",
+    "Open shelves",
+    "Integrated appliances"
+  ],
+  "summary": "A narrow kitchen in Highgate refitted with birch ply doors and drawers, dark worktops, open shelves, and the washing machine, dishwasher and bin all hidden behind matching fronts.",
+  "intro": "A long, narrow kitchen in Highgate with a window at one end: 3550 mm long, 1920 mm wide, and a run of units down each side. The fronts are birch ply, left pale with the layers showing on the edges and a small round knob on each one. The worktops are dark, with the sink set underneath. One side is storage: cupboards, a stack of drawers and open shelves beside a wall cupboard. The other side does the work: washing machine, oven, dishwasher, a pull-out bin and the sink, with everything but the oven behind a birch ply front.",
+  "cover": {
+    "src": "/images/projects/birch-ply-kitchen-highgate/cover-d9054c74.jpg",
+    "w": 1200,
+    "h": 1600,
+    "alt": "The finished kitchen from the doorway end: birch ply units down both sides, dark worktops and a chequered floor running to the window"
+  },
+  "facts": [
+    {
+      "label": "Area",
+      "value": "Highgate"
+    },
+    {
+      "label": "Finished",
+      "value": "December 2026"
+    },
+    {
+      "label": "Room",
+      "value": "3550 x 1920 mm"
+    },
+    {
+      "label": "Two runs",
+      "value": "2900 mm and 2600 mm long"
+    },
+    {
+      "label": "Fronts",
+      "value": "Birch ply, 720 mm high"
+    },
+    {
+      "label": "Behind the fronts",
+      "value": "Washing machine, dishwasher, bin"
+    }
+  ],
+  "compare": {
+    "before": {
+      "src": "/images/projects/birch-ply-kitchen-highgate/before-9e2884a9.jpg",
+      "w": 750,
+      "h": 1000,
+      "alt": "The kitchen stripped back: bare walls, a ply floor and the first carcasses standing"
+    },
+    "after": {
+      "src": "/images/projects/birch-ply-kitchen-highgate/after-7370d7bc.jpg",
+      "w": 750,
+      "h": 1000,
+      "alt": "The same view finished: birch ply fronts, dark worktops, tiles and a chequered floor"
+    },
+    "beforeLabel": "Stripped back",
+    "afterLabel": "Finished",
+    "caption": "The same view down the room, stripped back and finished. Drag the handle to compare."
+  },
+  "plan": {
+    "title": "The drawing, and what it became",
+    "text": "Every door, drawer and appliance was set out on a drawing first. Two things changed on the way: the cooker hood has one wall cupboard beside it instead of two, so the sink side stays open, and a shelf runs on from the wall cupboard to the window.",
+    "image": {
+      "src": "/images/projects/birch-ply-kitchen-highgate/plan-68b45241.jpg",
+      "w": 1320,
+      "h": 887,
+      "alt": "Drawing of the sink side: washing machine, oven, dishwasher, bin drawer and sink door under the worktop, with the cooker hood above"
+    },
+    "real": {
+      "src": "/images/projects/birch-ply-kitchen-highgate/plan-real-430d7696.jpg",
+      "w": 1200,
+      "h": 1600,
+      "alt": "The sink side as built, from the oven to the sink"
+    },
+    "imageLabel": "The sink side, drawn",
+    "realLabel": "As built",
+    "views": [
+      {
+        "src": "/images/projects/birch-ply-kitchen-highgate/plan-view-3213bd13.jpg",
+        "w": 1320,
+        "h": 808,
+        "alt": "Drawing of the storage side: cupboard doors, three drawers, open shelves and a wall cupboard, with their sizes",
+        "caption": "The storage side"
+      },
+      {
+        "src": "/images/projects/birch-ply-kitchen-highgate/plan-view-937811af.jpg",
+        "w": 1320,
+        "h": 621,
+        "alt": "Plan of the room from above: 3550 by 1920 mm, with the two runs, the door and the window",
+        "caption": "The room from above"
+      }
+    ],
+    "model3d": {
+      "src": "/models/birch-ply-kitchen-highgate-4f3ef96b.glb",
+      "poster": {
+        "src": "/images/projects/birch-ply-kitchen-highgate/model-3d-4bc934d7.jpg",
+        "w": 1600,
+        "h": 1200,
+        "alt": "3D model of the galley kitchen: birch ply units down both sides, dark worktops, open shelves, a cooker hood and the window at the end"
+      },
+      "title": "The kitchen in 3D",
+      "text": "The whole room, drawn to the sizes on the drawings. The heights of the wall cupboards and shelves are read off the photos, and the appliances are standard sizes. Open it up to see the washing machine, the dishwasher and the pull-out bin behind their fronts.",
+      "shape": "tall"
+    }
+  },
+  "steps": [
+    {
+      "title": "Back to bare walls",
+      "text": "The room stripped out, with a ply floor down and the units for the sink side standing where they will go.",
+      "image": {
+        "src": "/images/projects/birch-ply-kitchen-highgate/s-eef5f1ad.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Bare plaster walls, a ply floor and two carcasses standing by the wall"
+      }
+    },
+    {
+      "title": "One long run of storage",
+      "text": "The units down the other side, set level in one line. The wall steps out 110 mm part way along, but the fronts run on in one straight line.",
+      "image": {
+        "src": "/images/projects/birch-ply-kitchen-highgate/s-63d851c5.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "A long run of open white carcasses along the wall"
+      }
+    },
+    {
+      "title": "Round the pipes",
+      "text": "The sink unit has an open back, so the waste and the water pipes can be reached from inside the cupboard.",
+      "image": {
+        "src": "/images/projects/birch-ply-kitchen-highgate/s-fc16b962.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Birch ply sink unit with the pipes coming through its open back"
+      }
+    },
+    {
+      "title": "Worktop and tiles",
+      "text": "The worktop on, following the step in the wall, with pale glossy tiles above it.",
+      "image": {
+        "src": "/images/projects/birch-ply-kitchen-highgate/s-830fb46f.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Dark worktop running the length of the wall with pale tiles above"
+      }
+    },
+    {
+      "title": "Cut out for the sink",
+      "text": "The opening for the sink is cut in the worktop, with the edges of the cut left on show because the sink sits underneath.",
+      "image": {
+        "src": "/images/projects/birch-ply-kitchen-highgate/s-afb397e5.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Dark worktop with the opening for the sink cut out"
+      }
+    },
+    {
+      "title": "Floor right to the back",
+      "text": "The chequered floor carries on past the fronts and into the space where the dishwasher stands.",
+      "image": {
+        "src": "/images/projects/birch-ply-kitchen-highgate/s-f1ff3db8.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Chequered floor tiles laid with yellow spacers in the space for the dishwasher"
+      }
+    },
+    {
+      "title": "Appliances out of sight",
+      "text": "The washing machine goes behind a birch ply door by the window, cut to line up with the oven beside it.",
+      "image": {
+        "src": "/images/projects/birch-ply-kitchen-highgate/s-09fd963c.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Birch ply door open on an integrated washing machine"
+      }
+    },
+    {
+      "title": "A bin that pulls out",
+      "text": "A 230 mm gap between the dishwasher and the sink is just wide enough for a bin on runners.",
+      "image": {
+        "src": "/images/projects/birch-ply-kitchen-highgate/s-c8089a83.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Narrow birch ply pull-out with a bin inside"
+      }
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/images/projects/birch-ply-kitchen-highgate/g-38ef23a3.jpg",
+      "w": 1200,
+      "h": 1600,
+      "alt": "The storage side: cupboards, three drawers, open shelves and a wall cupboard"
+    },
+    {
+      "src": "/images/projects/birch-ply-kitchen-highgate/g-430d7696.jpg",
+      "w": 1200,
+      "h": 1600,
+      "alt": "The sink side with the cooker hood by the window"
+    },
+    {
+      "src": "/images/projects/birch-ply-kitchen-highgate/g-be0f6415.jpg",
+      "w": 1200,
+      "h": 1600,
+      "alt": "The storage side from the window, the shelf running on from the wall cupboard"
+    },
+    {
+      "src": "/images/projects/birch-ply-kitchen-highgate/g-5ee6d51d.jpg",
+      "w": 1200,
+      "h": 1600,
+      "alt": "Hob, oven and worktop looking back to the door"
+    },
+    {
+      "src": "/images/projects/birch-ply-kitchen-highgate/g-12d463ab.jpg",
+      "w": 1200,
+      "h": 1600,
+      "alt": "Three open birch ply shelves on metal brackets"
+    },
+    {
+      "src": "/images/projects/birch-ply-kitchen-highgate/g-a52a8db1.jpg",
+      "w": 1200,
+      "h": 1600,
+      "alt": "Looking along the birch ply doors and drawers"
+    },
+    {
+      "src": "/images/projects/birch-ply-kitchen-highgate/g-2586ec07.jpg",
+      "w": 1200,
+      "h": 1600,
+      "alt": "The dishwasher open behind its birch ply front"
+    },
+    {
+      "src": "/images/projects/birch-ply-kitchen-highgate/g-2a4afea7.jpg",
+      "w": 1200,
+      "h": 1600,
+      "alt": "Dishwasher, bin and sink fronts closed"
+    },
+    {
+      "src": "/images/projects/birch-ply-kitchen-highgate/g-ce3a2294.jpg",
+      "w": 1200,
+      "h": 1600,
+      "alt": "The kitchen from the hall"
+    }
+  ],
+  "buildPhotos": [
+    {
+      "src": "/images/projects/birch-ply-kitchen-highgate/b-4cac28f9.jpg",
+      "w": 1200,
+      "h": 1600,
+      "alt": "The stripped kitchen from the hall"
+    },
+    {
+      "src": "/images/projects/birch-ply-kitchen-highgate/b-1f13a166.jpg",
+      "w": 1200,
+      "h": 1600,
+      "alt": "The oven unit and the sink unit standing in place"
+    },
+    {
+      "src": "/images/projects/birch-ply-kitchen-highgate/b-7e9c5547.jpg",
+      "w": 1200,
+      "h": 1600,
+      "alt": "Looking along the run of carcasses to the window"
+    },
+    {
+      "src": "/images/projects/birch-ply-kitchen-highgate/b-60575d6b.jpg",
+      "w": 1200,
+      "h": 1600,
+      "alt": "Worktops on and the floor down, before the doors"
+    },
+    {
+      "src": "/images/projects/birch-ply-kitchen-highgate/b-a29f2059.jpg",
+      "w": 1200,
+      "h": 1600,
+      "alt": "The hob in the worktop, the space for the washing machine beside it"
+    },
+    {
+      "src": "/images/projects/birch-ply-kitchen-highgate/b-e370995f.jpg",
+      "w": 1200,
+      "h": 1600,
+      "alt": "Both runs with their worktops on, looking back from the window"
+    }
+  ],
+  "clips": [
+    {
+      "src": "/videos/birch-ply-kitchen-highgate-reveal.mp4",
+      "poster": {
+        "src": "/images/projects/birch-ply-kitchen-highgate/birch-ply-kitchen-highgate-reveal-poster-ca0233.jpg",
+        "w": 720,
+        "h": 1280,
+        "alt": "Walking into the finished kitchen"
+      },
+      "caption": "Into the room."
+    },
+    {
+      "src": "/videos/birch-ply-kitchen-highgate-open.mp4",
+      "poster": {
+        "src": "/images/projects/birch-ply-kitchen-highgate/birch-ply-kitchen-highgate-open-poster-6c140c.jpg",
+        "w": 720,
+        "h": 1280,
+        "alt": "Opening the birch ply doors and drawers"
+      },
+      "caption": "Doors, drawers, washing machine, dishwasher and bin, open and shut."
+    }
+  ],
+  "blogSlug": "birch-ply-kitchen-highgate",
+  "jobKit": "2026-10-kitchen-refurb-highgate-pi00"
+}

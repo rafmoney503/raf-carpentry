@@ -121,6 +121,12 @@
       "lat": 51.6943,
       "lng": -0.1803,
       "postcode": "EN6"
+    },
+    {
+      "name": "Highgate",
+      "lat": 51.5716,
+      "lng": -0.1466,
+      "postcode": "N6"
     }
   ]
 }
