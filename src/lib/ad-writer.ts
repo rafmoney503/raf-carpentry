@@ -100,7 +100,7 @@ function cosFacts(now = Date.now()): string {
   return [
     'CABINETOS (www.cabinetos.co.uk), Cabinet Operating System: an app for carpenters, joiners and cabinet makers. Draw the units to size and it makes the cut list, the board layouts, 2D and 3D drawings, an assembly guide and a client quote, then exports for a cutting company. Works on a computer, tablet and phone.',
     'Built by Rafal, a London carpenter, for his own jobs first. Trust line: "A carpenter built this. It actually works."',
-    'Plans: Free (3 projects, 1 unit a project, 3 exports a month). Every new account gets a 14-day free trial with Pro\'s limits. Starter £19 a month (10 projects, 2 units a project), Pro £47 a month (20 projects, 3 units a project, includes the SketchUp extension), Studio £97 a month (30 projects, 5 units a project). Yearly: £190, £470, £970.',
+    'Plans: Free (3 projects, 1 unit a project, 3 exports a month). Every new account gets a 14-day free trial with Pro\'s limits. Starter £19 a month (10 projects, 5 units a project), Pro £47 a month (20 projects, 15 units a project, includes the SketchUp extension), Studio £97 a month (30 projects, 30 units a project). Yearly: £190, £470, £970.',
     'Also: the real app to try with no sign-up (/demo); a free cut list optimizer; the CabinetOS extension for SketchUp (with Pro, Studio and Enterprise); Done for you, drawings and cut lists drawn by Rafal from £40 + VAT.',
     now <= BF_END
       ? 'Black Friday, Monday 23 to Monday 30 November 2026 only: 40% off the first year of a yearly plan (Starter £114, Pro £282 instead of £470, Studio £582), and new accounts made that week get a 30-day free trial. An ad using this must say the dates, and is only for that week: mark it black_friday.'
