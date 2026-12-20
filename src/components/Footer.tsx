@@ -124,6 +124,7 @@ export default function Footer() {
               Privacy
             </Link>
           </p>
+          <p>As an Amazon Associate I earn from qualifying purchases.</p>
           {/* Raf's own tool: sends a client the review link by WhatsApp or text (src/app/review/send). */}
           <p className="mt-2">
             <Link href="/review/send" className="inline-flex items-center gap-1.5 font-mono text-[12.5px] text-accent hover:underline">
