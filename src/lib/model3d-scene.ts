@@ -11,6 +11,9 @@ import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
    with its own slot `at` in the open animation; knobs ride along as children) and, on the root node,
    dimension lines (`dims`), the opening view and its limits (`view`), button words (`actions`) and the
    animation length (`secs`). Each part node carries its name (extras `part`) for tap-to-name.
+   A model can also have named views (`views`, e.g. one wall of a kitchen): each has its own angle and limits,
+   leaves out the parts outside its `keep` range, and may have its own sizes and button words, or stand at an
+   `eye` point inside the room and look round. With views, a tap on a door or drawer opens just that one.
    On top of turning: take it apart (every piece pulled away from the middle, as in an exploded
    drawing; the bottom stays on the floor, walls stay put), zoom (towards a point) and slide the view
    while zoomed in. Units: metres, Y up, the room side facing +Z. */
@@ -20,8 +23,18 @@ export type Model3DScene = {
   resize(w: number, h: number): void;
   /** Orbit: yaw 0 = straight at the front, pitch 0 = level with the floor (radians). */
   view(yaw: number, pitch: number): void;
-  /** 0 = shut, 1 = everything open (lids up, doors open, baskets out). */
-  setOpen(t: number): void;
+  /** Open or shut everything that moves in the view showing. */
+  openAll(on: boolean): void;
+  /** Move what is opening or closing on by a share of the whole animation; true while anything still moves. */
+  stepOpen(step: number): boolean;
+  /** Most of what moves in the view showing is open (or on its way). */
+  readonly isOpen: boolean;
+  /** Named views, in order (empty for most models), and the one showing. */
+  readonly views: { name: string; eye: boolean }[];
+  /** Show a named view: returns its angle and how far it turns. */
+  setView(i: number, instant: boolean): ViewLimits;
+  /** The showing view has sizes of its own to show. */
+  readonly hasDims: boolean;
   readonly hasMoves: boolean;
   readonly actions: { open: string; close: string };
   readonly secs: number;
@@ -40,8 +53,9 @@ export type Model3DScene = {
   /** Back to the opening framing: zoom 1, centred. */
   resetZoom(): void;
   readonly zoomed: boolean;
-  /** The part under a point on the stage (CSS px): highlights it and returns its name; null clears. */
-  pick(x: number, y: number): string | null;
+  /** The part under a point on the stage (CSS px): highlights it and returns its name; null clears.
+      With `toggle` a door, drawer or lid there opens or shuts too. */
+  pick(x: number, y: number, toggle?: boolean): string | null;
   /** Where the picked part's name sits on the stage (CSS px), or null. */
   pickPosition(): { x: number; y: number } | null;
   /** Draws a frame; true while the camera is still easing to fit (keep drawing). */
@@ -53,6 +67,11 @@ type V3 = [number, number, number];
 type Move = { kind: 'hinge'; origin: V3; axis: V3; angle: number; at: [number, number] } | { kind: 'slide'; offset: V3; at: [number, number] };
 export type ViewLimits = { yaw: number; pitch: number; yawMin: number; yawMax: number; pitchMin: number; pitchMax: number };
 type Dim = { a: [number, number, number]; b: [number, number, number]; off: [number, number, number]; label: string };
+
+type View = Partial<ViewLimits> & {
+  name: string; open?: string; close?: string; dims?: Dim[]; eye?: V3; solid?: boolean;
+  keep?: { x?: [number, number]; z?: [number, number] }; without?: string[];
+};
 
 const INK = 0x16191c, ACCENT = 0x2547d0;
 const APART = 0.55; // how far the pieces spread when taken apart (share of their distance from the middle)
@@ -110,7 +129,7 @@ export async function createModel3D(canvas: HTMLCanvasElement, url: string): Pro
 
   // ---- the model: each SketchUp material once, faces pushed back a hair so the edge lines sit on top
   const root = gltf.scene;
-  const info = (root.children[0]?.userData ?? {}) as { dims?: Dim[]; view?: ViewLimits; actions?: { open: string; close: string }; secs?: number; apart?: string[] };
+  const info = (root.children[0]?.userData ?? {}) as { dims?: Dim[]; view?: ViewLimits; actions?: { open: string; close: string }; secs?: number; apart?: string[]; views?: View[] };
   // room context (walls, a chimney breast, a fireplace): materials called "Wall" or starting "Room"
   const isRoomMat = (m: THREE.Material) => m.name === 'Wall' || m.name.startsWith('Room');
   const edgeMat = new LineMaterial({ color: INK, linewidth: 1.1, transparent: true, opacity: 0.72 });
@@ -155,7 +174,8 @@ export async function createModel3D(canvas: HTMLCanvasElement, url: string): Pro
   }
 
   // ---- moving parts: lids and doors hang from a pivot on their hinge line, baskets and drawers slide
-  type Mover = { obj: THREE.Object3D; move: Move; axis?: THREE.Vector3; offset?: THREE.Vector3 };
+  // `t` is each one's own place in the open animation, `want` where it is going: all together, or one tapped on its own
+  type Mover = { obj: THREE.Object3D; node: THREE.Object3D; move: Move; axis?: THREE.Vector3; offset?: THREE.Vector3; t: number; want: number };
   const movers: Mover[] = [];
   const moving: THREE.Object3D[] = [];
   root.traverse((o) => { if (o.userData.move) moving.push(o); });
@@ -167,9 +187,9 @@ export async function createModel3D(canvas: HTMLCanvasElement, url: string): Pro
       o.parent!.add(pivot);
       pivot.add(o);
       o.position.set(-move.origin[0], -move.origin[1], -move.origin[2]);
-      movers.push({ obj: pivot, move, axis: new THREE.Vector3().fromArray(move.axis).normalize() });
+      movers.push({ obj: pivot, node: o, move, axis: new THREE.Vector3().fromArray(move.axis).normalize(), t: 0, want: 0 });
     } else {
-      movers.push({ obj: o, move, offset: new THREE.Vector3().fromArray(move.offset) });
+      movers.push({ obj: o, node: o, move, offset: new THREE.Vector3().fromArray(move.offset), t: 0, want: 0 });
     }
   }
   scene.add(root);
@@ -189,7 +209,7 @@ export async function createModel3D(canvas: HTMLCanvasElement, url: string): Pro
     return n;
   };
   const pieces: { g: THREE.Object3D; off: THREE.Vector3 }[] = [];
-  const roomPieces: THREE.Object3D[] = [];
+  const all: { g: THREE.Object3D; room: boolean; name: string; mid: THREE.Vector3 }[] = [];
   const roomMeshes = new Set<THREE.Object3D>();
   const modelNode = root.children[0];
   if (modelNode) {
@@ -207,8 +227,8 @@ export async function createModel3D(canvas: HTMLCanvasElement, url: string): Pro
       const g = new THREE.Group();
       modelNode.add(g);
       g.add(k);
+      all.push({ g, room: isWall(k), name: nameOf(k), mid: boxes[i].getCenter(new THREE.Vector3()) });
       if (isWall(k)) {
-        roomPieces.push(g);
         k.traverse((m) => { if (m instanceof THREE.Mesh) roomMeshes.add(m); });
         return;
       }
@@ -219,6 +239,16 @@ export async function createModel3D(canvas: HTMLCanvasElement, url: string): Pro
   }
   const roomMats = [...mats.values()].filter(isRoomMat);
   let roomGone = false;
+
+  // ---- named views: which pieces show, and which view is showing
+  const views: View[] = info.views ?? [];
+  let viewAt = 0;
+  const kept = (v: View | undefined, p: THREE.Vector3) => {
+    const x = v?.keep?.x, z = v?.keep?.z;
+    return (!x || (p.x >= x[0] && p.x <= x[1])) && (!z || (p.z >= z[0] && p.z <= z[1]));
+  };
+  const showPieces = () => { for (const p of all) p.g.visible = kept(views[viewAt], p.mid) && !views[viewAt]?.without?.some((w) => p.name.startsWith(w)) && !(p.room && roomGone); };
+  const showing = (o: THREE.Object3D) => { for (let p: THREE.Object3D | null = o; p; p = p.parent) if (!p.visible) return false; return true; };
 
   // ---- tap a part to see its name (walls are only there for context)
   const pickables: THREE.Mesh[] = [];
@@ -253,14 +283,18 @@ export async function createModel3D(canvas: HTMLCanvasElement, url: string): Pro
   owned.push(floorGeo, floorMat, envRT);
 
   // ---- dimension lines, as on Raf's drawings: line, extension lines and 45 degree ticks
-  const dims = info.dims ?? [];
+  // the model's own set, then one for each view that has its own (with empty ones for the rest)
+  const dimSets = [info.dims ?? [], ...views.map((v) => v.dims ?? [])];
+  const dims = dimSets.flat();
   const dimGroup = new THREE.Group();
   const dimMat = new LineMaterial({ color: ACCENT, linewidth: 1.25, depthTest: false, transparent: true });
-  const labelAt: THREE.Vector3[] = [];
-  if (dims.length) {
+  owned.push(dimMat);
+  const labelAt: THREE.Vector3[] = [], labelSet: number[] = [];
+  const dimLines: (LineSegments2 | null)[] = dimSets.map((set, si) => {
+    if (!set.length) return null;
     const pts: number[] = [];
     const v = (a: number[]) => new THREE.Vector3().fromArray(a);
-    for (const d of dims) {
+    for (const d of set) {
       const a = v(d.a), b = v(d.b), off = v(d.off);
       const a2 = a.clone().add(off), b2 = b.clone().add(off);
       const out = off.clone().normalize();
@@ -272,13 +306,19 @@ export async function createModel3D(canvas: HTMLCanvasElement, url: string): Pro
       const tick = along.clone().add(out).normalize().multiplyScalar(0.035);
       for (const p of [a2, b2]) pts.push(...p.clone().sub(tick).toArray(), ...p.clone().add(tick).toArray());
       labelAt.push(a2.clone().add(b2).multiplyScalar(0.5).add(out.clone().multiplyScalar(0.07)));
+      labelSet.push(si);
     }
     const g = new LineSegmentsGeometry().setPositions(pts);
     const l = new LineSegments2(g, dimMat);
     l.renderOrder = 10;
     dimGroup.add(l);
-    owned.push(g, dimMat);
-  }
+    owned.push(g);
+    return l;
+  });
+  const dimSet = () => (views[viewAt]?.eye ? -1 : views[viewAt]?.dims ? viewAt + 1 : 0);
+  const hasDims = () => (dimSets[dimSet()]?.length ?? 0) > 0;
+  const showDims = () => dimLines.forEach((l, i) => { if (l) l.visible = i === dimSet(); });
+  showDims();
   dimGroup.visible = false;
   scene.add(dimGroup);
 
@@ -306,7 +346,39 @@ export async function createModel3D(canvas: HTMLCanvasElement, url: string): Pro
   const partBox = new THREE.Box3();
   let corners: THREE.Vector3[] = [];
   const q = new THREE.Vector3();
+  // standing in the room (a view with an `eye`): the camera stays put and looks round. Going in or out of it the
+  // camera glides from where it was (`from`) over about a second
+  const eyeAt = new THREE.Vector3();
+  let from: { p: THREE.Vector3; q: THREE.Quaternion; fov: number; t0: number } | null = null;
+  function glide() {
+    if (!from) return false;
+    const s = Math.min(1, (performance.now() - from.t0) / 1000), e = ease(s);
+    camera.position.lerpVectors(from.p, camera.position, e);
+    camera.quaternion.slerpQuaternions(from.q, camera.quaternion, e);
+    camera.fov = from.fov + (camera.fov - from.fov) * e;
+    camera.near = 0.02;
+    camera.updateProjectionMatrix();
+    if (s >= 1) from = null;
+    return true;
+  }
+  function stand(eye: V3) {
+    const look = new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
+    // about 62 degrees up and down, more on a narrow stage so the room still fits across
+    const tall = Math.min(1.1, Math.max(0.6, 0.62 / camera.aspect));
+    camera.fov = (Math.atan(tall * Math.min(1, zoomK)) * 360) / Math.PI;
+    camera.position.fromArray(eye);
+    camera.up.set(0, 1, 0);
+    camera.lookAt(eyeAt.fromArray(eye).add(look));
+    camera.near = 0.02; camera.far = span * 4;
+    camera.updateProjectionMatrix();
+    root.updateMatrixWorld(true);
+    dist = 0; // the next view from outside frames itself afresh
+    return glide();
+  }
   function place() {
+    const eye = views[viewAt]?.eye;
+    if (eye) return stand(eye);
+    camera.fov = 30;
     const dir = new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
     const fwd = dir.clone().negate();
     right.crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize();
@@ -314,11 +386,11 @@ export async function createModel3D(canvas: HTMLCanvasElement, url: string): Pro
     root.updateMatrixWorld(true);
     let k = 0;
     for (const mesh of fitMeshes) {
-      if (roomGone && roomMeshes.has(mesh)) continue;
+      if ((roomGone && roomMeshes.has(mesh)) || (views.length && !showing(mesh))) continue;
       const { min, max } = partBox.copy(mesh.geometry.boundingBox!).applyMatrix4(mesh.matrixWorld);
       for (const x of [min.x, max.x]) for (const y of [min.y, max.y]) for (const z of [min.z, max.z]) pts[k++].set(x, y, z);
     }
-    if (dimGroup.visible) for (const p of labelAt) pts[k++].copy(p);
+    if (dimGroup.visible) labelAt.forEach((p, i) => { if (labelSet[i] === dimSet()) pts[k++].copy(p); });
     corners = pts.slice(0, k);
     const tv = Math.tan((camera.fov * Math.PI) / 360), th = tv * camera.aspect;
     const m = 0.86; // keep a margin round the edge of the stage
@@ -356,13 +428,37 @@ export async function createModel3D(canvas: HTMLCanvasElement, url: string): Pro
     camera.lookAt(aim);
     camera.near = Math.max(0.02, dist - span * 1.5); camera.far = dist + span * 3;
     camera.updateProjectionMatrix();
-    return Math.abs(want - dist) > 0.002 || panNow.distanceToSquared(panWant) > 1e-8 || centreNow.distanceToSquared(centreWant) > 1e-8;
+    return glide() || Math.abs(want - dist) > 0.002 || panNow.distanceToSquared(panWant) > 1e-8 || centreNow.distanceToSquared(centreWant) > 1e-8;
   }
   const toNdc = (x: number, y: number) => new THREE.Vector2((x / W) * 2 - 1, 1 - (y / H) * 2);
 
   return {
     hasMoves: movers.length > 0,
-    actions: info.actions ?? { open: 'Lift the lids', close: 'Close the lids' },
+    get actions() {
+      const base = info.actions ?? { open: 'Lift the lids', close: 'Close the lids' }, v = views[viewAt];
+      return { open: v?.open ?? base.open, close: v?.close ?? base.close };
+    },
+    views: views.map((v) => ({ name: v.name, eye: !!v.eye })),
+    setView(i, instant) {
+      const was = views[viewAt], now = views[i];
+      const inside = !!was?.eye !== !!now?.eye;
+      from = inside && !instant ? { p: camera.position.clone(), q: camera.quaternion.clone(), fov: camera.fov, t0: performance.now() } : null;
+      viewAt = i;
+      unpick();
+      showPieces();
+      showDims();
+      for (const m of roomMats) {
+        m.userData.full ??= m.userData.see;
+        m.userData.see = now?.solid && m.name.endsWith('wall') ? 1 : m.userData.full;
+      }
+      zoomK = 1; panWant.set(0, 0, 0);
+      const l = { ...limits };
+      for (const k of Object.keys(limits) as (keyof ViewLimits)[]) if (now?.[k] !== undefined) l[k] = now[k]!;
+      // the light comes over the shoulder, whichever wall you look at
+      key.position.x = target.x + span * (l.yaw > 0.6 ? 0.55 : -0.55);
+      return l;
+    },
+    get hasDims() { return hasDims(); },
     secs: info.secs ?? 1.3,
     limits,
     dimLabels: dims.map((d) => d.label),
@@ -376,17 +472,27 @@ export async function createModel3D(canvas: HTMLCanvasElement, url: string): Pro
       place();
     },
     view(y, p) { yaw = y; pitch = p; },
-    setOpen(t) {
+    openAll(on) { for (const m of movers) if (showing(m.obj)) m.want = on ? 1 : 0; },
+    stepOpen(step) {
+      let going = false;
       for (const m of movers) {
+        if (m.t === m.want) continue;
+        going = true;
+        m.t = m.want > m.t ? Math.min(m.want, m.t + step) : Math.max(m.want, m.t - step);
         // each part has its own slot in the animation, so doors open before the baskets come out
         const [a, b] = m.move.at;
-        const s = Math.min(1, Math.max(0, (t - a) / Math.max(1e-6, b - a)));
+        const s = Math.min(1, Math.max(0, (m.t - a) / Math.max(1e-6, b - a)));
         const e = ease(s);
         if (m.axis && m.move.kind === 'hinge') m.obj.quaternion.setFromAxisAngle(m.axis, m.move.angle * e);
         else if (m.offset) m.obj.position.copy(m.offset).multiplyScalar(e);
       }
+      return going;
     },
-    setDims(on) { dimGroup.visible = on && labelAt.length > 0; },
+    get isOpen() {
+      const seen = movers.filter((m) => showing(m.obj));
+      return seen.length > 0 && seen.filter((m) => m.want === 1).length * 2 >= seen.length;
+    },
+    setDims(on) { dimGroup.visible = on && hasDims(); },
     canApart: pieces.length > 1,
     setApart(t) {
       const e = ease(Math.min(1, Math.max(0, t)));
@@ -401,7 +507,7 @@ export async function createModel3D(canvas: HTMLCanvasElement, url: string): Pro
       }
       roomEdgeMat.opacity = 0.72 * a;
       roomGone = a <= 0.001;
-      for (const g of roomPieces) g.visible = !roomGone;
+      showPieces();
     },
     zoom(f, at) {
       const nz = THREE.MathUtils.clamp(zoomK * f, ZMIN, ZMAX);
@@ -421,14 +527,24 @@ export async function createModel3D(canvas: HTMLCanvasElement, url: string): Pro
     },
     resetZoom() { zoomK = 1; panWant.set(0, 0, 0); },
     get zoomed() { return Math.abs(zoomK - 1) > 0.001 || panWant.lengthSq() > 1e-8; },
-    pick(x, y) {
+    pick(x, y, toggle) {
       unpick();
       ray.setFromCamera(toNdc(x, y), camera);
-      const hit = ray.intersectObjects(pickables, false)[0];
+      const hit = ray.intersectObjects(views.length ? pickables.filter(showing) : pickables, false)[0];
       if (!hit) return null;
       let o: THREE.Object3D | null = hit.object;
       while (o && !o.userData.part) o = o.parent;
       if (!o) return null;
+      if (toggle) {
+        const chain = new Set<THREE.Object3D>();
+        for (let p: THREE.Object3D | null = hit.object; p; p = p.parent) chain.add(p);
+        const m = movers.find((c) => chain.has(c.node));
+        if (m) {
+          const [a, b] = m.move.at;
+          m.want = m.want ? 0 : 1;
+          m.t = m.want ? Math.max(m.t, a) : Math.min(m.t, b); // straight away, not waiting for its turn
+        }
+      }
       const mesh = hit.object as THREE.Mesh, base = mesh.material as THREE.MeshStandardMaterial;
       let hl = hlMats.get(base);
       if (!hl) {
@@ -442,7 +558,9 @@ export async function createModel3D(canvas: HTMLCanvasElement, url: string): Pro
       }
       mesh.material = hl;
       picked = { mesh, base, at: mesh.worldToLocal(hit.point.clone()) };
-      return partName(o.userData.part as string);
+      const full = partName(o.userData.part as string);
+      // with views the wall is known: "Sink side: Washing machine door (hinged left)" -> "Washing machine door"
+      return views.length ? full.replace(/^[^:]+: /, '').replace(/ \(hinged \w+\)/, '') : full;
     },
     pickPosition() {
       if (!picked) return null;
@@ -451,7 +569,8 @@ export async function createModel3D(canvas: HTMLCanvasElement, url: string): Pro
     },
     dimPositions() {
       if (!dimGroup.visible) return labelAt.map(() => null);
-      return labelAt.map((p) => {
+      return labelAt.map((p, i) => {
+        if (labelSet[i] !== dimSet()) return null;
         const s = p.clone().project(camera);
         return s.z > 1 ? null : { x: ((s.x + 1) / 2) * W, y: ((1 - s.y) / 2) * H };
       });

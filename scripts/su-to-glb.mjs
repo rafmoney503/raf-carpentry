@@ -16,6 +16,12 @@
 //   dims:      [{ a: [x,y,z], b: [x,y,z], off: [x,y,z], label: "3000 mm" }]  dimension lines
 //   view:      { yaw, pitch, yawMin, yawMax, pitchMin, pitchMax } (radians; yaw 0 = straight at the front)
 //   actions:   { open: "Lift the lids", close: "Close the lids" },  secs: length of the open animation
+//   views:     optional named views (buttons under the 3D; tapping a door or drawer then opens just that one):
+//              [{ name, yaw?, pitch?, yawMin?..pitchMax?: the view and how far it turns (else the opening view),
+//                 keep?: { x?: [from, to], y?: [from, to] } mm: only the parts whose middle is inside (one wall),
+//                 without?: [part names (or how they start) to leave out as well],
+//                 open?, close?: that view's button words, dims?: its own dimension lines (else the model's),
+//                 eye?: [x,y,z] mm: stand there and look round (yaw 0 = towards the back), solid?: see-through walls solid }]
 //   apart:     ["Window seat", "Alcove cabinet"]: two jobs in one model; parts named "<job>: ..." come apart
 //              round the middle of their own job when the model is taken apart
 // Output: binary glTF in metres, Y up, the room side facing +Z. Faces are triangulated with
@@ -134,7 +140,14 @@ for (const [owner, mv] of Object.entries(moves)) for (const r of mv.with ?? []) 
 for (const name of [...Object.keys(moves), ...riders.keys()]) if (!parts.some((p) => p.name === name)) fail(`moves: no part called "${name}"`);
 
 const dims = (src.dims ?? []).map((d) => ({ a: conv(d.a), b: conv(d.b), off: conv(d.off), label: d.label }));
-const rootExtras = { ...(dims.length ? { dims } : {}), ...(src.view ? { view: src.view } : {}), ...(src.actions ? { actions: src.actions } : {}), ...(src.secs ? { secs: src.secs } : {}), ...(src.apart ? { apart: src.apart } : {}) };
+const metres = (r) => r.map((v) => v / 1000);
+const views = (src.views ?? []).map(({ keep, dims: own, eye, ...v }) => ({
+  ...v,
+  ...(keep ? { keep: { ...(keep.x ? { x: metres(keep.x) } : {}), ...(keep.y ? { z: metres([-keep.y[1], -keep.y[0]]) } : {}) } } : {}),
+  ...(own ? { dims: own.map((d) => ({ a: conv(d.a), b: conv(d.b), off: conv(d.off), label: d.label })) } : {}),
+  ...(eye ? { eye: conv(eye) } : {}),
+}));
+const rootExtras = { ...(views.length ? { views } : {}), ...(dims.length ? { dims } : {}), ...(src.view ? { view: src.view } : {}), ...(src.actions ? { actions: src.actions } : {}), ...(src.secs ? { secs: src.secs } : {}), ...(src.apart ? { apart: src.apart } : {}) };
 const meshes = [], nodes = [{ name: src.name ?? 'Model', children: [], ...(Object.keys(rootExtras).length ? { extras: rootExtras } : {}) }];
 const nodeOf = new Map();
 for (const p of parts) {
